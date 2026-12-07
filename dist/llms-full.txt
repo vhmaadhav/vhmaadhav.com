@@ -60,7 +60,7 @@ I build ML systems — small LLMs, vision models, RAG — and get them running o
 - What: Ask a car about its own data: a small LLM answering from CAN logs, fully offline.
 - Role: team lead · benchmark harness
 - Result: hybrid 29.5% → 95.5% on 200 q · best single model 82% @ 1.74 s, 2 cores / 2 GiB
-- Tag: Tata Elxsi Teliport S4
+- Tag: Round 2 · Tata Elxsi TELIPORT S4
 - Code: code private (competition)
 - Case study: https://vhmaadhav.com/work/vehiclegpt/
 
@@ -131,6 +131,24 @@ I build ML systems — small LLMs, vision models, RAG — and get them running o
 - Status: personal project · solo · Next.js web + Kotlin app
 - Code: code private for now
 
+### Huginn
+
+- What: A 9B-parameter-or-smaller extraction model that reads long documents and returns the exact values in one pass.
+- Status: challenge 13 dec 2026, bengaluru · Interfaze × Lossfunk System One Extraction Challenge
+- Code: code private
+
+### tidemark
+
+- What: Real-time prediction of where ECMO blood meets native blood in the aorta during VA-ECMO, built on the AortaMix simulation data.
+- Status: 0.27 ms per prediction with uncertainty on a laptop CPU, against a 20 ms budget · research use only
+- Code: code private
+
+### Melampus
+
+- What: Can an FPGA hear its own post-quantum secret? A side-channel study of ML-KEM on an Artix-7 board.
+- Status: phase 0 · setup
+- Code: code private
+
 ## More public repositories
 
 - [embeddinggemma-mobile-benchmark](https://github.com/vhmaadhav/embeddinggemma-mobile-benchmark)
@@ -146,6 +164,8 @@ I build ML systems — small LLMs, vision models, RAG — and get them running o
 
 ## Awards
 
+- Nov 2026: IRIS 2027, Shaastra, IIT Madras (Springer LNEE). abstract accepted; full paper on Drift-Sense submitted. Source: https://github.com/vhmaadhav/ariadne-artifacts
+- Nov 2026: Tata Elxsi TELIPORT Season 4, Case 5. shortlisted for Round 2, with VehicleGPT (team lead)
 - Sep 2026: SEMICON India Hackathon 2026, Applied Materials track. Runner-up · ₹75,000. Source: https://www.linkedin.com/posts/i4c-inter-institutional-inclusive-innovations-center_semicon-india-hackathon-winner-activity-7508135340235460610-f7fZ
 - Jun 2026: Caterpillar Tech Challenge 2026. Top 10 of ~1,500 teams · Grand Finale, Chennai.
 - 2026: Schneider Electric Yuva Yodha, Challenge 3. selected for Phase 2, with DT Guardian.
@@ -203,6 +223,7 @@ I build ML systems — small LLMs, vision models, RAG — and get them running o
 
 ## Verification
 
+- IRIS 2027, Shaastra, IIT Madras (Springer LNEE) (Nov 2026): https://github.com/vhmaadhav/ariadne-artifacts
 - SEMICON India Hackathon 2026, Applied Materials track (Sep 2026): https://www.linkedin.com/posts/i4c-inter-institutional-inclusive-innovations-center_semicon-india-hackathon-winner-activity-7508135340235460610-f7fZ
 - DriftSense case study: https://vhmaadhav.com/work/driftsense/
 - DriftSense public code: https://github.com/vhmaadhav/semicon-driftsense

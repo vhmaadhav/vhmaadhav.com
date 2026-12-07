@@ -65,6 +65,17 @@
   ],
   "wins": [
     {
+      "date": "Nov 2026",
+      "event": "IRIS 2027, Shaastra, IIT Madras (Springer LNEE)",
+      "result": "abstract accepted; full paper on Drift-Sense submitted",
+      "source": "https://github.com/vhmaadhav/ariadne-artifacts"
+    },
+    {
+      "date": "Nov 2026",
+      "event": "Tata Elxsi TELIPORT Season 4, Case 5",
+      "result": "shortlisted for Round 2, with VehicleGPT (team lead)"
+    },
+    {
       "date": "Sep 2026",
       "event": "SEMICON India Hackathon 2026, Applied Materials track",
       "result": "Runner-up · ₹75,000",
@@ -137,6 +148,7 @@
       "what": "Label-free quality control for AI coronary-artery reconstructions from CT angiography: ranks scans so a reviewer checking a fixed 20% catches the critical failures that Dice hides.",
       "proof": "sealed test, unseen segmenter: 29 of 64 critical failures in 32 of 160 reviews (best rule: 25) · normalised recall 0.906 · pre-registered",
       "tag": "preprint · pre-registered",
+      "key": { "value": "0.906", "label": "normalised recall of critical failures at a 20% review budget" },
       "paper": {
         "title": "Simple topology does most of the work: a pre-registered evaluation of label-free triage for critical failures in coronary CTA segmentation",
         "publisher": "Zenodo",
@@ -153,6 +165,7 @@
       "what": "To our knowledge the first public simulation dataset of blood mixing in the aorta during peripheral VA-ECMO: adults at 50, 75 and 90% support, plus a child with a neck cannula. Research simulations of an idealized aorta, not for clinical use.",
       "proof": "3D spectral-element CFD (nekRS on an AMD MI300X) + 6,011 lumped-model samples · interactive viewer · short runs: the mixing zone had not settled at high support",
       "tag": "open dataset · CC BY 4.0",
+      "key": { "value": "6,011", "label": "lumped-model samples, alongside 3D CFD runs" },
       "links": [
         { "label": "viewer ↗", "url": "https://huggingface.co/spaces/vhmaadhav/aortamix-viewer" },
         { "label": "2-page report ↗", "url": "https://huggingface.co/datasets/vhmaadhav/aortamix-vaecmo-simdata/resolve/main/report/AortaMix_technical_report_v1.pdf" }
@@ -166,6 +179,7 @@
       "what": "A batch-1 inference engine for one model on one GPU: Qwen3.8-27B on an AMD MI300X, Rust host and hand-written HIP kernels, no PyTorch at runtime.",
       "proof": "1k-token prompts: 5.56 ms/token vs vLLM 6.98 and SGLang 6.67 · exact mode: speculation gives the same tokens as plain decoding",
       "tag": "release 1 · AMD MI300X",
+      "key": { "value": "5.56 ms/token", "label": "decode at 1,024-token prompts, one MI300X, batch 1" },
       "role": "co-developer (2-person team)",
       "code": "public code ↗",
       "url": "https://github.com/vhmaadhav/redline"
@@ -175,7 +189,7 @@
       "paint": "tobacco",
       "what": "Ask a car about its own data: a small LLM answering from CAN logs, fully offline.",
       "proof": "hybrid 29.5% → 95.5% on 200 q · best single model 82% @ 1.74 s, 2 cores / 2 GiB",
-      "tag": "Tata Elxsi Teliport S4",
+      "tag": "Round 2 · Tata Elxsi TELIPORT S4",
       "role": "team lead · benchmark harness",
       "code": "code private (competition)",
       "caseStudy": "/work/vehiclegpt/",
@@ -253,6 +267,24 @@
       "what": "A tutor that knows what you know: knowledge-graph RAG with mastery tracking and animated ECE explanations.",
       "status": "personal project · solo · Next.js web + Kotlin app",
       "code": "code private for now"
+    },
+    {
+      "title": "Huginn",
+      "what": "A 9B-parameter-or-smaller extraction model that reads long documents and returns the exact values in one pass.",
+      "status": "challenge 13 dec 2026, bengaluru · Interfaze × Lossfunk System One Extraction Challenge",
+      "code": "code private"
+    },
+    {
+      "title": "tidemark",
+      "what": "Real-time prediction of where ECMO blood meets native blood in the aorta during VA-ECMO, built on the AortaMix simulation data.",
+      "status": "0.27 ms per prediction with uncertainty on a laptop CPU, against a 20 ms budget · research use only",
+      "code": "code private"
+    },
+    {
+      "title": "Melampus",
+      "what": "Can an FPGA hear its own post-quantum secret? A side-channel study of ML-KEM on an Artix-7 board.",
+      "status": "phase 0 · setup",
+      "code": "code private"
     }
   ],
   "moreProjects": [

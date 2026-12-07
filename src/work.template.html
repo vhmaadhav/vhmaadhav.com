@@ -9,25 +9,17 @@
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="{{CANONICAL}}">
   {{OG}}
-  <meta name="theme-color" content="#120e0c">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/paint.css">
-  <link rel="stylesheet" href="/motion.css">
   {{JSON_LD}}
-  <script src="/paint.js" defer></script>
-  <script src="/app.js" defer></script>
 </head>
 <body>
-  <div class="wp-banner">
-    {{BANNER}}
-    <div class="wrap">
-      {{CRUMBS}}
-    </div>
-  </div>
   <main id="top" class="wrap wp">
+    {{CRUMBS}}
     {{HEADER}}
     <div class="wp-body">
       {{SECTIONS}}

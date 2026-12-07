@@ -23,8 +23,13 @@ I build ML systems — small LLMs, vision models, RAG — and get them running o
 - [Adaptive Recurrent Depth in Looped LLMs](https://vhmaadhav.com/#now): Which questions an extra recurrent loop fixes, leaves alone or breaks in looped language models, and whether that can be predicted when the data shifts. Status: setup · Ouro-1.4B · GSM8K → MATH-500 / BBH / GPQA.
 - [LLM Quantization & Inference Lab](https://github.com/vhmaadhav/quantization-lab): Hands-on quantization and serving experiments, starting with FP8 inference for a 27B Qwen model. Status: learning log.
 - [Axiom Trace](https://vhmaadhav.com/#now): A tutor that knows what you know: knowledge-graph RAG with mastery tracking and animated ECE explanations. Status: personal project · solo · Next.js web + Kotlin app.
+- [Huginn](https://vhmaadhav.com/#now): A 9B-parameter-or-smaller extraction model that reads long documents and returns the exact values in one pass. Status: challenge 13 dec 2026, bengaluru · Interfaze × Lossfunk System One Extraction Challenge.
+- [tidemark](https://vhmaadhav.com/#now): Real-time prediction of where ECMO blood meets native blood in the aorta during VA-ECMO, built on the AortaMix simulation data. Status: 0.27 ms per prediction with uncertainty on a laptop CPU, against a 20 ms budget · research use only.
+- [Melampus](https://vhmaadhav.com/#now): Can an FPGA hear its own post-quantum secret? A side-channel study of ML-KEM on an Artix-7 board. Status: phase 0 · setup.
 
 ## Awards
+- Nov 2026: IRIS 2027, Shaastra, IIT Madras (Springer LNEE). abstract accepted; full paper on Drift-Sense submitted. ([source](https://github.com/vhmaadhav/ariadne-artifacts))
+- Nov 2026: Tata Elxsi TELIPORT Season 4, Case 5. shortlisted for Round 2, with VehicleGPT (team lead)
 - Sep 2026: SEMICON India Hackathon 2026, Applied Materials track. Runner-up · ₹75,000. ([source](https://www.linkedin.com/posts/i4c-inter-institutional-inclusive-innovations-center_semicon-india-hackathon-winner-activity-7508135340235460610-f7fZ))
 - Jun 2026: Caterpillar Tech Challenge 2026. Top 10 of ~1,500 teams · Grand Finale, Chennai.
 - 2026: Schneider Electric Yuva Yodha, Challenge 3. selected for Phase 2, with DT Guardian.

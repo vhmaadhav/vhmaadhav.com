@@ -43,9 +43,9 @@ const today = [
   String(now.getDate()).padStart(2, '0')
 ].join('-');
 
-const hasPng = existsSync(path.join(distDir, 'og.png'));
-const ogImage = `${base}/${hasPng ? 'og.png' : 'og.svg'}`;
-const ogType = hasPng ? 'image/png' : 'image/svg+xml';
+const hasJpg = existsSync(path.join(distDir, 'og.jpg'));
+const ogImage = `${base}/${hasJpg ? 'og.jpg' : 'og.svg'}`;
+const ogType = hasJpg ? 'image/jpeg' : 'image/svg+xml';
 const ogAlt = `${profile.name}, ${profile.role}`;
 
 // LeetCode snapshot for the page's heatmap. A failed fetch keeps the last file.
@@ -110,7 +110,7 @@ const robots = [
 ].join('\n');
 
 // Case-study pages and the 404 page (lib/work.mjs). Their URLs join the sitemap.
-const workUrls = buildWork({ distDir, base, esc, ogImage, ogType, profile, projects: data.projects, painting: SR.painting });
+const workUrls = buildWork({ distDir, base, esc, ogImage, ogType, profile, projects: data.projects });
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

@@ -4,11 +4,10 @@
  * Used in two places so they always agree:
  *   - build.mjs (Node) calls content() to prerender dist/index.html;
  *   - the browser loads this file before app.js, which only refreshes the
- *     experience durations after the static page is in place.
+ *     experience durations and fills the heatmaps.
  *
- * Paintings are emitted as <div data-paint> holders with a <canvas>; paint.js
- * paints them, and style.css gives each palette a flat fallback.
- * The Worker's CSP forbids inline styles, so nothing here writes style="".
+ * Plain black-and-white spec sheet: results first, then the details and how
+ * they were measured. Nothing here writes style="" (the Worker's CSP forbids it).
  *
  * UMD: a CommonJS module under Node, a global `SiteRender` in the browser.
  */
@@ -24,19 +23,6 @@
 
   const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
   const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-  // Painting titles, one per palette (paint.js holds the colours).
-  const PAINTINGS = {
-    ember: 'Ember over Umber',
-    umber: 'Umber, Black, Ochre',
-    slate: 'Slate over Rust',
-    plum: 'Plum with an Orange Seam',
-    olive: 'Bone and Olive',
-    ink: 'Indigo, Brick',
-    maroon: 'Black on Maroon',
-    tobacco: 'Tobacco and Gold'
-  };
-  const PAINT_ORDER = ['umber', 'slate', 'olive', 'ink', 'tobacco', 'plum', 'maroon', 'ember'];
 
   function esc(value) {
     return String(value ?? '').replace(/[&<>"']/g, (c) => ({
@@ -100,319 +86,180 @@
 
   const pad = (n) => String(n).padStart(2, '0');
 
-  // A painting holder. paint.js fills the canvas; CSS shows the palette until then.
-  function painting(name, comp, seed, extra = '') {
-    return `<div class="paint p-${esc(name)}" data-paint="${esc(name)}" data-comp="${esc(comp)}" data-seed="${esc(seed)}"${extra}><canvas aria-hidden="true"></canvas></div>`;
-  }
-
-  // Chapter heading: a large serif title with an italic word, plus a small mono note.
-  function chapter(id, title, italic, note = '', numeral = '') {
+  // Section wrapper: a small mono label, then the body.
+  function section(id, label, title, body, cls = '') {
     return `
-        <header class="chapter">
-          ${numeral ? `<span class="rn mono" aria-hidden="true">${esc(numeral)}</span>` : ''}
-          <h2 id="${id}-title" class="serif" data-axes data-split>${esc(title)}${italic ? ` <em>${esc(italic)}</em>` : ''}</h2>
-          ${note ? `<p class="mono note">${esc(note)}</p>` : ''}
-        </header>`;
-  }
-
-  function section(id, heading, body, cls = '') {
-    return `
-      <section id="${id}" class="section${cls ? ` ${cls}` : ''}" aria-labelledby="${id}-title">${heading}
+      <section id="${id}" class="block${cls ? ` ${cls}` : ''}" aria-labelledby="${id}-h">
+        <h2 id="${id}-h" class="sec mono"><span class="num">${esc(label)}</span> ${esc(title)}</h2>
         ${body}
       </section>`;
   }
 
-  // "Maadhav V H" -> "Maadhav <i>V H</i>"
-  function nameMarkup(name) {
-    const [first, ...rest] = String(name).split(' ');
-    return rest.length ? `${esc(first)} <i>${esc(rest.join(' '))}</i>` : esc(first);
+  function subhead(title) {
+    return `<h3 class="sub mono">${esc(title)}</h3>`;
   }
 
-  // Quiet sticky navigation: shown by app.js after the hero and when scrolling up.
-  const SNAV = [['work', 'Work'], ['now', 'Easel'], ['awards', 'Awards'], ['experience', 'Experience'], ['stack', 'Tools'], ['activity', 'Practice']];
-  function snav(profile) {
-    const links = SNAV.map(([id, label]) => `<li><a href="#${id}" data-s="${id}">${label}</a></li>`).join('');
-    return `
-      <nav class="snav" aria-label="Sections" data-snav>
-        <div class="wrap snav-in">
-          <a class="mark serif" href="#top" aria-label="${esc(profile.name)}, top of page">mvh</a>
-          <ul>${links}</ul>
-        </div>
-        <i class="snav-bar" aria-hidden="true"></i>
-      </nav>`;
-  }
+  // Order and wording of the header links.
+  const LINK_ORDER = ['github', 'leetcode', 'linkedin', 'email', 'resume'];
+  const LINK_TEXT = { github: 'GitHub', leetcode: 'LeetCode', linkedin: 'LinkedIn', email: 'Email', resume: 'Résumé (PDF)' };
 
-  function hero(profile) {
-    const resume = profile.links.find((l) => l.label === 'resume');
-    const nav = [
-      '<a href="#work">Work</a>',
-      '<a href="#now">Now</a>',
-      '<a href="#awards">Awards</a>',
-      resume ? `<a class="keep" href="${esc(resume.url)}"${linkAttrs(resume.url)}>Résumé</a>` : ''
-    ].join('');
-    const city = String(profile.location || '').split(',')[0];
-    return `
-      <header class="hero" id="top">
-        ${painting('ember', 'hero', '0.37', ' data-live data-light data-develop="0"')}
-        <div class="wrap hero-bar">
-          <a class="mark serif" href="#top" data-axes="mark" aria-label="${esc(profile.name)}, top of page">mvh</a>
-          <nav class="hero-nav" aria-label="Primary">${nav}</nav>
-        </div>
-        <div class="wrap hero-plaque-wrap" aria-hidden="true">
-          <p class="plaque mono">Untitled (${esc(PAINTINGS.ember)}), 2026<br>painted in your browser, never quite the same twice</p>
-        </div>
-        <div class="wrap hero-name">
-          <h1 class="serif" data-axes="name">${nameMarkup(profile.name)}<span class="sr"> — ${esc(profile.role)}</span></h1>
-          <div class="hero-under">
-            <p class="tagline">${esc(profile.tagline || profile.bio[0])}</p>
-            <p class="meta mono">${(profile.heroMeta || [`${city}, India`]).map(esc).join('<br>')}</p>
-          </div>
-        </div>
-      </header>`;
-  }
-
-  // Order of the contact links in the intro.
-  const LINK_ORDER = ['email', 'github', 'linkedin', 'leetcode', 'resume'];
-  const LINK_TEXT = { email: 'Email', github: 'GitHub', linkedin: 'LinkedIn', leetcode: 'LeetCode', resume: 'Résumé (PDF)' };
-
-  function intro(profile) {
+  function header(profile) {
     const links = LINK_ORDER
       .map((label) => profile.links.find((l) => l.label === label))
       .filter(Boolean)
-      .map((l) => `<a href="${esc(l.url)}"${linkAttrs(l.url)}>${esc(LINK_TEXT[l.label] || l.label)}</a>`)
+      .map((l) => `<li><a href="${esc(l.url)}"${linkAttrs(l.url)}>${esc(LINK_TEXT[l.label] || l.label)}</a></li>`)
       .join('');
-    const lead = profile.lead ? `<p class="lead serif rise">${profile.lead.map((part, i) => (i % 2 ? `<em>${esc(part)}</em>` : esc(part))).join('')}</p>` : '';
-    const notes = (profile.notes || profile.bio).map((line) => `<p>${esc(line)}</p>`).join('');
     return `
-      <section class="intro" aria-label="About">
-        ${lead}
-        <div class="intro-side rise">
-          ${notes}
-          <p class="status mono"><span class="dot" aria-hidden="true"></span>${esc(profile.status)}</p>
-          <p class="links">${links}</p>
-        </div>
-      </section>`;
+      <header class="head" id="top">
+        <p class="role mono">${esc(profile.role)}</p>
+        <h1 class="name">${esc(profile.name)}</h1>
+        <p class="tagline">${esc(profile.tagline || profile.bio[0])}</p>
+        <p class="status mono"><span class="dot" aria-hidden="true">●</span> ${esc(profile.status)}</p>
+        <ul class="links mono" aria-label="Links">${links}</ul>
+      </header>`;
   }
 
-  // Three strongest proofs, side by side.
-  function proofs(list) {
-    if (!list.length) return '';
-    const items = list.map((item) => {
-      const link = item.link
-        ? `<a href="${esc(item.link.url)}"${linkAttrs(item.link.url)}>${esc(item.link.label)}</a>`
-        : '';
+  // Every link a project has, in the order the ledger and the detail list show them.
+  function linksFor(p) {
+    const out = [];
+    if (p.caseStudy) out.push(`<a href="${esc(p.caseStudy)}">case study</a>`);
+    if (p.paper) out.push(`<a href="${esc(p.paper.url)}"${linkAttrs(p.paper.url)} title="${esc(p.paper.title)}">preprint</a>`);
+    (p.links || []).forEach((l) => out.push(`<a href="${esc(l.url)}"${linkAttrs(l.url)}>${esc(l.label)}</a>`));
+    if (p.code) {
+      out.push(p.url
+        ? `<a href="${esc(p.url)}"${linkAttrs(p.url)}>${esc(p.code)}</a>`
+        : `<span class="quiet">${esc(p.code)}</span>`);
+    }
+    return out;
+  }
+
+  const inlineList = (items, cls = '') => `<ul class="inline mono${cls ? ` ${cls}` : ''}">${items.map((a) => `<li>${a}</li>`).join('')}</ul>`;
+
+  // The centrepiece: one row per project, headline figure first, then how it was measured.
+  // Rows without a key show n/a rather than a figure taken from elsewhere.
+  function ledger(list) {
+    const rows = list.map((p, i) => {
+      const metric = p.key
+        ? `<span class="v">${esc(p.key.value)}</span>`
+        : '<span class="v na" aria-label="no headline figure">—</span>';
+      const measured = `${p.key ? `<span class="on">${esc(p.key.label)}</span>` : ''}<span class="proof">${esc(p.proof)}</span>`;
       return `
-          <li class="fig">
-            <p class="v serif">${esc(item.value)}</p>
-            <p class="t">${esc(item.text)}</p>
-            ${item.note ? `<p class="t note">${esc(item.note)}</p>` : ''}
-            ${link}
-          </li>`;
+          <tr>
+            <th scope="row" class="pname"><span class="no mono">${pad(i + 1)}</span> ${esc(p.title)}</th>
+            <td class="metric mono">${metric}</td>
+            <td class="measured">${measured}</td>
+            <td class="verdict mono">${p.tag ? esc(p.tag) : ''}</td>
+            <td class="ilinks">${inlineList(linksFor(p))}</td>
+          </tr>`;
     }).join('');
     return `
-      <section class="figures rise" aria-label="Strongest proof">
-        <ul>${items}</ul>
-      </section>`;
+      <div class="ledger-wrap">
+        <table class="ledger">
+          <caption class="sr">Headline results per project, with how each was measured</caption>
+          <thead>
+            <tr><th scope="col">Project</th><th scope="col">Headline</th><th scope="col">Measured on</th><th scope="col">Verdict</th><th scope="col">Links</th></tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
   }
 
-  // The hang: a fixed rhythm of plate layouts, repeated if there are more works.
-  const HANG = [
-    { v: 'wide', comp: 'wide' },
-    { v: 'pair-a', comp: 'tall' },
-    { v: 'pair-b', comp: 'square' },
-    { v: 'off-l', comp: 'tall' },
-    { v: 'off-r', comp: 'square' },
-    { v: 'pair-a', comp: 'tall' },
-    { v: 'pair-b', comp: 'square' }
-  ];
-  const slugOf = (p) => (p.caseStudy ? String(p.caseStudy).replace(/^\/work\/|\/$/g, '') : '');
-
+  // Each project in detail: one sentence, then a spec list, then links.
   function projects(list, more = []) {
-    const withCode = list.filter((p) => p.url).length;
-    const plates = list.map((p, i) => {
-      const name = PAINTINGS[p.paint] ? p.paint : PAINT_ORDER[i % PAINT_ORDER.length];
-      const hang = HANG[i % HANG.length];
-      const slug = slugOf(p);
-      const no = pad(i + 1);
-      const acts = [
-        p.caseStudy && `<a href="${esc(p.caseStudy)}">Read the case study</a>`,
-        p.paper && `<a href="${esc(p.paper.url)}"${linkAttrs(p.paper.url)} title="${esc(p.paper.title)}">Preprint ↗</a>`,
-        ...(p.links || []).map((l) => `<a href="${esc(l.url)}"${linkAttrs(l.url)}>${esc(l.label)}</a>`),
-        p.code && (p.url
-          ? `<a href="${esc(p.url)}"${linkAttrs(p.url)}>${esc(p.code)}</a>`
-          : `<span>${esc(p.code)}</span>`)
-      ].filter(Boolean).join('');
-      const interlude = p.interlude && p.key ? `
-          <li class="interlude rise">
-            <p class="v serif" data-axes data-split>${esc(p.key.value)}</p>
-            <p class="l mono">${esc(p.title)} · ${esc(p.key.label)}</p>
-          </li>` : '';
-      return `${interlude}
-          <li class="plate v-${hang.v} rise" data-paint-host data-tone="${esc(name)}">
-            <article>
-              <figure class="art">
-                <div class="art-frame${slug ? ` vt-p-${esc(slug)}` : ''}">${painting(name, hang.comp, (0.19 + i * 0.29).toFixed(2))}</div>
-                <figcaption class="cap mono"><span>Pl. ${no}</span><span>${esc(PAINTINGS[name])}</span></figcaption>
-              </figure>
-              <header class="plate-head">
-                <p class="no mono">No. ${no}</p>
-                <h3 class="serif${slug ? ` vt-t-${esc(slug)}` : ''}" data-axes>${esc(p.title)}</h3>
-                ${p.tag ? `<p class="tag serif">${esc(p.tag)}</p>` : ''}
-              </header>
-              <div class="plate-text">
-                <p class="what">${esc(p.what)}</p>
-                ${p.role ? `<p class="role">My role: ${esc(p.role)}</p>` : ''}
-                <p class="res mono">${esc(p.proof)}</p>
-                ${acts ? `<p class="acts">${acts}</p>` : ''}
-              </div>
-            </article>
+    const items = list.map((p, i) => {
+      const spec = [
+        p.role && ['Role', p.role],
+        p.tag && ['Award / tag', p.tag],
+        ['Proof', p.proof],
+        p.code && ['Status', p.code]
+      ].filter(Boolean).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+      return `
+          <li class="proj" id="proj-${pad(i + 1)}">
+            <h3 class="proj-title"><span class="no mono">${pad(i + 1)}</span> ${esc(p.title)}</h3>
+            <p class="what">${esc(p.what)}</p>
+            <dl class="spec mono">${spec}</dl>
+            ${inlineList(linksFor(p), 'links-row')}
           </li>`;
     }).join('');
-    const repos = more.map((r) => `<a href="${esc(r.url)}"${linkAttrs(r.url)}>${esc(r.name)}</a>`).join('');
-    const also = repos ? `<p class="also"><span class="mono">Also on GitHub</span>${repos}</p>` : '';
-    return section('work', chapter('work', 'Selected', 'work', `${list.length} works · ${withCode} public`, 'I.'),
-      `<ol class="plates">${plates}</ol>${also}`);
+    const also = more.length ?`<div class="also"><h3 class="sub mono">Also on GitHub</h3>${inlineList(more.map((r) => `<a href="${esc(r.url)}"${linkAttrs(r.url)}>${esc(r.name)}</a>`))}</div>` : '';
+    return section('work', '02', 'Projects', `<ol class="projects">${items}</ol>${also}`);
   }
 
-  // Work in progress: a small swatch of colour beside each.
+  // Work in progress: title, what, status in grey mono.
   function building(list) {
     if (!list.length) return '';
-    const items = list.map((p, i) => {
-      const code = p.code
-        ? (p.url
-          ? `<a class="mono" href="${esc(p.url)}"${linkAttrs(p.url)}>${esc(p.code)}</a>`
-          : `<span class="mono quiet">${esc(p.code)}</span>`)
-        : '';
-      return `
-          <li class="easel-item rise">
-            <span class="swatch s${i % 9}" aria-hidden="true"></span>
-            <h3 class="serif">${esc(p.title)}</h3>
+    const items = list.map((p) => `
+          <li class="build-item">
+            <h3 class="build-title">${esc(p.title)}</h3>
             <p class="what">${esc(p.what)}</p>
             <p class="st mono">${esc(p.status)}</p>
-            ${code ? `<p class="code">${code}</p>` : ''}
-          </li>`;
-    }).join('');
-    return section('now', chapter('now', 'On the', 'easel', `${list.length} in progress`, 'II.'),
-      `<ul class="easel">${items}</ul>`);
+            ${p.code ? `<p class="code mono">${p.url ? `<a href="${esc(p.url)}"${linkAttrs(p.url)}>${esc(p.code)}</a>` : `<span class="quiet">${esc(p.code)}</span>`}</p>` : ''}
+          </li>`).join('');
+    return section('now', '03', 'Building now', `<ul class="build">${items}</ul>`);
   }
 
-  // The first FEATURED_WINS entries (in content.json order) are set large;
-  // the rest follow as a list.
-  const FEATURED_WINS = 3;
-
-  function awards(list) {
-    const dateOf = (win) => {
-      const iso = isoFromDate(win.date);
-      return iso ? time(iso, win.date) : esc(win.date);
-    };
-    const featured = list.slice(0, FEATURED_WINS).map((win) => {
-      const source = win.source ? `<a class="mono" href="${esc(win.source)}"${linkAttrs(win.source)}>Source ↗</a>` : '';
-      return `
-          <li class="award rise${win.highlight ? ' hi' : ''}">
-            <p class="d mono">${dateOf(win)}</p>
-            <h3 class="serif">${esc(win.event)}</h3>
-            <p class="r">${esc(win.result)}</p>
-            ${source}
-          </li>`;
-    }).join('');
-    const rest = list.slice(FEATURED_WINS).map((win) => `
-          <li><span class="d mono">${dateOf(win)}</span><span class="e">${esc(win.event)}</span><span class="r">${esc(win.result)}</span></li>`).join('');
-    return section('awards', chapter('awards', '', 'Recognition', 'newest first', 'III.'),
-      `<ul class="awards-top">${featured}</ul>${rest ? `<ul class="awards-rest rise">${rest}</ul>` : ''}`);
+  // Key/value list: the date or label on the left, the entry on the right.
+  function kv(rows) {
+    return `<dl class="kv">${rows.map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   }
 
   function experience(list, now) {
-    const items = list.map((job) => {
+    const rows = list.map((job) => {
       const dates = `${time(job.start, monthName(job.start))} – ${job.end ? time(job.end, monthName(job.end)) : 'now'}`;
       const endAttr = job.end ? ` data-end="${esc(job.end)}"` : '';
-      const duration = `<span data-start="${esc(job.start)}"${endAttr}>${esc(durationLabel(job.start, job.end, now))}</span>`;
-      return `
-          <li class="row">
-            <p class="d mono">${dates}<br>${duration}</p>
-            <div>
-              <h3 class="serif">${esc(job.role)}</h3>
-              <p class="org">${esc(job.company)}</p>
-              ${job.description ? `<p class="what">${esc(job.description)}</p>` : ''}
-            </div>
-          </li>`;
-    }).join('');
-    return `
-        <div class="col rise" id="experience">
-          <h2 class="col-head mono">Experience</h2>
-          <ul class="rows">${items}</ul>
-        </div>`;
+      const duration = `<span class="dur" data-start="${esc(job.start)}"${endAttr}>${esc(durationLabel(job.start, job.end, now))}</span>`;
+      const body = `<strong class="role-name">${esc(job.role)}</strong><br>${esc(job.company)}${job.description ? `<span class="what">${esc(job.description)}</span>` : ''}`;
+      return [`${dates}<br>${duration}`, body];
+    });
+    return subhead('Experience') + kv(rows);
+  }
+
+  // Wins (recognition), newest first, as date | event | result.
+  function awards(list) {
+    const rows = list.map((win) => {
+      const iso = isoFromDate(win.date);
+      const date = iso ? time(iso, win.date) : esc(win.date);
+      const source = win.source ? ` <a class="mono" href="${esc(win.source)}"${linkAttrs(win.source)}>source ↗</a>` : '';
+      return [date, `${esc(win.event)}<span class="result${win.highlight ? ' hi' : ''}">${esc(win.result)}</span>${source}`];
+    });
+    return subhead('Recognition') + kv(rows);
   }
 
   function education(list, credentials) {
-    const items = list.map((edu) => `
-          <li class="row">
-            <p class="d mono">${esc(edu.dates)}</p>
-            <div>
-              <h3 class="serif">${esc(edu.title)}</h3>
-              <p class="org">${esc(edu.subtitle)}</p>
-            </div>
-          </li>`).join('');
+    const rows = list.map((edu) => [esc(edu.dates), `<strong class="role-name">${esc(edu.title)}</strong><br>${esc(edu.subtitle)}`]);
     const creds = credentials.length
-      ? `<h2 class="col-head mono sub">Credentials</h2><ul class="creds">${credentials.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>`
+      ? `${subhead('Credentials')}<ul class="plain">${credentials.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>`
       : '';
-    return `
-        <div class="col rise" id="education">
-          <h2 class="col-head mono">Education</h2>
-          <ul class="rows">${items}</ul>
-          ${creds}
-        </div>`;
+    return `${subhead('Education')}${kv(rows)}${creds}`;
   }
 
-  // Tools, grouped: the medium the work is made in.
-  function stack(groups) {
-    const rows = groups.map((group) => `
-            <div class="tool-row">
-              <dt class="mono">${esc(group.group)}</dt>
-              <dd>${group.items.map((item) => esc(item)).join('<span class="sep" aria-hidden="true"> · </span>')}</dd>
-            </div>`).join('');
-    return section('stack', chapter('stack', 'Tools &', 'materials', 'what the work is made of', 'IV.'),
-      `<dl class="tools rise">${rows}</dl>`);
+  function skills(groups) {
+    const rows = groups.map((g) => [esc(g.group), g.items.map((item) => esc(item)).join(' · ')]);
+    return section('stack', '05', 'Skills', kv(rows));
   }
 
-  // The heatmaps are the only parts filled in by app.js. Without JavaScript the
-  // link below is what a reader gets instead.
+  // Heatmaps are the only parts filled in by app.js. Without JavaScript the link below is what a reader gets.
   function activity(username, leetcodeHandle) {
     const ghUrl = `https://github.com/${encodeURIComponent(username)}`;
     const lcUrl = `https://leetcode.com/u/${encodeURIComponent(leetcodeHandle)}/`;
     const body = `
-          <div class="heat-pair rise">
-            <div class="heat-block">
-              <h3 class="caption mono">GitHub</h3>
-              <div id="contributions" data-handle="${esc(username)}"><p class="muted">The contribution calendar needs JavaScript. <a href="${esc(ghUrl)}"${linkAttrs(ghUrl)}>See activity on GitHub →</a></p></div>
-            </div>
-            <div class="heat-block">
-              <h3 class="caption mono">LeetCode</h3>
-              <div id="leetcode" data-handle="${esc(leetcodeHandle)}"><p class="muted">The LeetCode calendar needs JavaScript. <a href="${esc(lcUrl)}"${linkAttrs(lcUrl)}>See it on LeetCode →</a></p></div>
-            </div>
-          </div>`;
-    return section('activity', chapter('activity', 'A year of', 'practice', 'last 365 days', 'V.'), body);
-  }
-
-  function offHours(item) {
-    if (!item) return '';
-    const films = item.films.split('·').map((f) => f.trim()).filter(Boolean);
-    return `
-      <section class="off rise" aria-labelledby="off-title">
-        <h2 id="off-title" class="mono col-head">Off hours</h2>
-        <p class="quip serif" data-split>${esc(item.quip.charAt(0).toUpperCase() + item.quip.slice(1))}</p>
-        <p class="films"><span class="mono">Films I return to</span>${films.map((f) => `<span class="serif">${esc(f.replace(/\b\w/g, (c) => c.toUpperCase()))}</span>`).join('')}</p>
-      </section>`;
+        <div class="heat-pair">
+          <div class="heat-block">
+            <h3 class="caption mono">GitHub · last 365 days</h3>
+            <div id="contributions" data-handle="${esc(username)}"><p class="muted">The contribution calendar needs JavaScript. <a href="${esc(ghUrl)}"${linkAttrs(ghUrl)}>See activity on GitHub →</a></p></div>
+          </div>
+          <div class="heat-block">
+            <h3 class="caption mono">LeetCode · last 365 days</h3>
+            <div id="leetcode" data-handle="${esc(leetcodeHandle)}"><p class="muted">The LeetCode calendar needs JavaScript. <a href="${esc(lcUrl)}"${linkAttrs(lcUrl)}>See it on LeetCode →</a></p></div>
+          </div>
+        </div>`;
+    return section('activity', '06', 'Activity', body);
   }
 
   function footer(name, now) {
     return `
-      <footer class="foot">
-        ${painting('maroon', 'foot', '0.73')}
-        <div class="wrap foot-in">
-          <a class="mark mark-lg serif" href="#top" data-axes="mark" aria-label="Back to the top">mvh</a>
-          <p class="big serif">Models that run on the <em>device</em>, not in the cloud.</p>
-          <p class="meta mono"><span>© ${now.getFullYear()} ${esc(name)} · built by hand, every painting generated</span><span>For agents: <a href="/for-agents.txt">for-agents.txt</a> · <a href="/resume.json">resume.json</a> · <a href="/llms.txt">llms.txt</a></span></p>
-        </div>
+      <footer class="foot mono">
+        <div class="wrap"><p>© ${now.getFullYear()} ${esc(name)} · built from content.json · <a href="/llms.txt">llms.txt</a></p></div>
       </footer>`;
   }
 
@@ -422,22 +269,24 @@
    */
   function content(data, options = {}) {
     const now = options.now || new Date();
-    const handle = data.profile.handle;
+    const profile = data.profile;
+    const handle = profile.handle;
     return [
-      snav(data.profile),
-      hero(data.profile),
       '<div class="wrap">',
-      intro(data.profile),
-      proofs(data.proofs || []),
+      header(profile),
+      section('results', '01', 'Results', ledger(data.projects)),
       projects(data.projects, data.moreProjects),
       building(data.building || []),
-      awards(data.wins),
-      `<section class="section duo" aria-label="Experience and education">${experience(data.experience, now)}${education(data.education || [], data.credentials || [])}</section>`,
-      stack(data.skills),
-      activity(handle, data.profile.leetcodeHandle || handle),
-      offHours(data.offHours),
+      section('experience', '04', 'Record',
+        `<div class="record-grid">`
+        + `<div>${experience(data.experience, now)}</div>`
+        + `<div>${awards(data.wins)}</div>`
+        + `<div>${education(data.education || [], data.credentials || [])}</div>`
+        + `</div>`),
+      skills(data.skills),
+      activity(handle, profile.leetcodeHandle || handle),
       '</div>',
-      footer(data.profile.name, now)
+      footer(profile.name, now)
     ].join('');
   }
 
@@ -454,8 +303,6 @@
     linkAttrs,
     monthLabel,
     durationLabel,
-    painting,
-    PAINTINGS,
     content,
     refreshDurations
   };

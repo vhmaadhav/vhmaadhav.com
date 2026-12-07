@@ -17,8 +17,8 @@ const STALE_TTL = 604800; // 7d
 const UPSTREAM_TIMEOUT_MS = 8000;
 
 // Static files whose names are not hashed: a day of caching, then revalidation.
-const DAY_CACHED = new Set(['/og.png', '/favicon.svg', '/Maadhav_VH_Resume.pdf']);
-// Fonts and the hero poster never change under the same name (rename a file to change it): cache for a year.
+const DAY_CACHED = new Set(['/og.jpg', '/favicon.svg', '/Maadhav_VH_Resume.pdf']);
+// Fonts never change under the same name (rename a file to change it): cache for a year.
 const LONG_CACHED = 'public, max-age=31536000, immutable';
 // HTML, CSS and JS are not hashed: HTML revalidates on every load (a cheap 304), CSS and JS may be reused for five minutes.
 const HTML_POLICY = 'public, max-age=0, must-revalidate';
@@ -86,7 +86,7 @@ async function assets(request, env) {
 
 // Returns the Cache-Control for a static file, or null to keep what the assets binding sends.
 function cacheControl(pathname, contentType) {
-  if (pathname.startsWith('/fonts/') || pathname.startsWith('/hero-poster.')) return LONG_CACHED;
+  if (pathname.startsWith('/fonts/')) return LONG_CACHED;
   if (DAY_CACHED.has(pathname)) return 'public, max-age=86400';
   if (contentType.startsWith('text/html')) return HTML_POLICY;
   if (/^(text\/css|text\/javascript|application\/javascript)/.test(contentType)) return CODE_POLICY;

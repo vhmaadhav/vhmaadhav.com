@@ -13,22 +13,21 @@
   <meta property="og:title" content="VehicleGPT — case study · Maadhav V H">
   <meta property="og:description" content="VehicleGPT: an offline assistant design for a car&#39;s own signal data. A small model answers through verified tool calls; a 2-core CPU benchmark reached 82% accuracy at 1.74 s median.">
   <meta property="og:url" content="https://vhmaadhav.com/work/vehiclegpt/">
-  <meta property="og:image" content="https://vhmaadhav.com/og.png">
-  <meta property="og:image:type" content="image/png">
+  <meta property="og:image" content="https://vhmaadhav.com/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="VehicleGPT, case study by Maadhav V H">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="VehicleGPT — case study · Maadhav V H">
   <meta name="twitter:description" content="VehicleGPT: an offline assistant design for a car&#39;s own signal data. A small model answers through verified tool calls; a 2-core CPU benchmark reached 82% accuracy at 1.74 s median.">
-  <meta name="twitter:image" content="https://vhmaadhav.com/og.png">
-  <meta name="theme-color" content="#120e0c">
-  <meta name="color-scheme" content="dark">
+  <meta name="twitter:image" content="https://vhmaadhav.com/og.jpg">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/paint.css">
-  <link rel="stylesheet" href="/motion.css">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -77,41 +76,28 @@
   ]
 }
   </script>
-  <script src="/paint.js" defer></script>
-  <script src="/app.js" defer></script>
 </head>
 <body>
-  <div class="wp-banner">
-    <div class="wp-art vt-p-vehiclegpt"><div class="paint p-tobacco" data-paint="tobacco" data-comp="banner" data-seed="0.52" data-light><canvas aria-hidden="true"></canvas></div></div>
-    <div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb">
+  <main id="top" class="wrap wp">
+    <nav class="crumbs" aria-label="Breadcrumb">
       <span><a href="/">Maadhav V H</a> &nbsp;/&nbsp; <a href="/#work">Work</a> &nbsp;/&nbsp; <span class="here">VehicleGPT</span></span>
       <a href="/#work">← All work</a>
     </nav>
-    </div>
-  </div>
-  <main id="top" class="wrap wp">
-    <div class="runhead">
-      <a class="mark serif" href="/" aria-label="Maadhav V H, home">mvh</a>
-      <span class="rh-title serif">VehicleGPT</span>
-      <span class="rh-kind mono">case study</span>
-      <i class="rh-bar" aria-hidden="true"></i>
-    </div>
     <header class="wp-head">
       <ul class="wp-tags"><li class="pill hl">Teliport S4 · Case 5</li><li class="pill">offline</li><li class="pill">CAN · COVESA VSS</li><li class="pill">private code</li></ul>
-      <h1 class="vt-t-vehiclegpt" data-axes>VehicleGPT</h1>
+      <h1>VehicleGPT</h1>
       <p class="wp-lede">An offline assistant for a car&#39;s own logged signals. A small language model turns each question into one verified tool call on a read-only store, so the model never reads raw data.</p>
       <p class="wp-key"><span class="v">29.5% → 95.5%</span><span class="l">hybrid rules + small LLM on 200 questions</span></p>
       <dl class="wp-facts"><div><dt>my role</dt><dd>team lead · team of 3</dd></div><div><dt>stack</dt><dd>Python · llama.cpp · CAN · COVESA VSS</dd></div><div><dt>when</dt><dd>oct 2026</dd></div></dl>
     </header>
     <div class="wp-body">
       <section class="wp-section" aria-labelledby="wp-problem">
-        <h2 id="wp-problem"><span class="rn mono" aria-hidden="true">I.</span> The <em>problem</em></h2>
+        <h2 id="wp-problem"><span class="num mono" aria-hidden="true">01</span> The problem</h2>
         <p class="wp-p">Team entry to Tata Elxsi Teliport Season 4, Case 5. The proposal is an in-vehicle assistant that answers natural-language questions about the vehicle&#39;s own data, with no cloud connection.</p>
         <p class="wp-p">Deterministic code ingests and stores the signals and detects events. A small language model, 2B parameters or fewer, only turns a question into one tool call, constrained to a flat JSON schema. Code checks the call against the signal catalogue, runs parameterised SQL, and checks that every number in the reply matches a query result.</p>
       </section>
       <section class="wp-section" aria-labelledby="wp-pipeline">
-        <h2 id="wp-pipeline"><span class="rn mono" aria-hidden="true">II.</span> How it <em>works</em></h2>
+        <h2 id="wp-pipeline"><span class="num mono" aria-hidden="true">02</span> How it works</h2>
         <figure class="wp-figure"><pre class="wp-diagram" aria-hidden="true">  CAN tap (SocketCAN, listen-only)
   VSS catalogue
         │
@@ -128,7 +114,7 @@
   answer</pre><figcaption><span class="fig-no mono">Fig. 1</span> A CAN tap in listen-only mode and the VSS catalogue feed a read-only store. A small language model routes each question to one tool call, which is verified before it runs. The reply is written from the rows the call returns.</figcaption></figure>
       </section>
       <section class="wp-section" aria-labelledby="wp-results">
-        <h2 id="wp-results"><span class="rn mono" aria-hidden="true">III.</span> <em>Results</em></h2>
+        <h2 id="wp-results"><span class="num mono" aria-hidden="true">03</span> Results</h2>
         <h3 class="wp-sub">model benchmark, CPU</h3>
         <div class="wp-table-wrap"><table class="wp-table"><thead><tr><th scope="col">metric</th><th scope="col">result</th><th scope="col">setup</th></tr></thead><tbody><tr><th scope="row">quantized model variants</th><td class="wp-val">12</td><td>2,400 checksum-audited results</td></tr><tr><th scope="row">MiniCPM5-1B Q8_0 accuracy</th><td class="wp-val">82%</td><td>first 50 questions, hybrid pipeline</td></tr><tr><th scope="row">median latency</th><td class="wp-val">1.74 s</td><td>same run</td></tr><tr><th scope="row">peak memory</th><td class="wp-val">1,437 MiB</td><td>same run</td></tr></tbody></table></div>
         <p class="wp-note">x86-64 CPU (AMD Ryzen AI 7 350), 2 cores, 2 threads, 2 GiB container memory, no swap. The hybrid pipeline is the rule router plus the model.</p>
@@ -137,7 +123,7 @@
         <p class="wp-note">The 200 questions run against a synthetic 21-day vehicle store, with gold answers from the gold tool calls.</p>
       </section>
       <section class="wp-section" aria-labelledby="wp-limits">
-        <h2 id="wp-limits"><span class="rn mono" aria-hidden="true">IV.</span> The <em>limits</em></h2>
+        <h2 id="wp-limits"><span class="num mono" aria-hidden="true">04</span> The limits</h2>
         <ul class="wp-list"><li>The CPU accuracy, latency and memory figures come from the first 50 questions, not all 200. Each configuration was run once, deterministically.</li><li>The data is synthetic. The CPU runs used an x86 proxy, not the ARM target board.</li><li>The rule router misroutes 4 of 50 questions, which caps tool choice at 92% for every model in the hybrid arm.</li><li>The in-car architecture (read-only tap, safety partition, privacy controls) is a design. The measured parts are the model routing and the tool calls.</li></ul>
       </section>
       <section class="wp-evidence" aria-label="Evidence">

@@ -60,6 +60,16 @@
   ],
   "awards": [
     {
+      "title": "IRIS 2027, Shaastra, IIT Madras (Springer LNEE)",
+      "date": "2026-11",
+      "summary": "abstract accepted; full paper on Drift-Sense submitted."
+    },
+    {
+      "title": "Tata Elxsi TELIPORT Season 4, Case 5",
+      "date": "2026-11",
+      "summary": "shortlisted for Round 2, with VehicleGPT (team lead)"
+    },
+    {
       "title": "SEMICON India Hackathon 2026, Applied Materials track",
       "date": "2026-09",
       "summary": "Runner-up · ₹75,000."
@@ -173,7 +183,7 @@
         "code private (competition)"
       ],
       "keywords": [
-        "Tata Elxsi Teliport S4"
+        "Round 2 · Tata Elxsi TELIPORT S4"
       ],
       "url": "https://vhmaadhav.com/work/vehiclegpt/",
       "roles": [
@@ -322,6 +332,6 @@
   ],
   "meta": {
     "canonical": "https://vhmaadhav.com/resume.json",
-    "lastModified": "2026-11-21T07:50:24.447Z"
+    "lastModified": "2026-12-07T06:43:19.929Z"
   }
 }

@@ -1,6 +1,6 @@
 # maadhav-site
 
-Personal portfolio for Maadhav V H, live at [vhmaadhav.com](https://vhmaadhav.com). It is a buildless static page set as an art book around colour-field paintings that are generated in the browser (soft slabs of colour in the manner of Rothko and Turrell, one per project), with GitHub and LeetCode contribution heatmaps and a prerendered HTML copy of the content for search engines and LLM crawlers. `index.html` loads `dist/content.json`, which `dist/app.js` renders with `dist/style.css`. A small Cloudflare Worker (`worker/index.js`) serves the LeetCode snapshot and the static files in `dist/`.
+Personal portfolio for Maadhav V H, live at [vhmaadhav.com](https://vhmaadhav.com). It is a buildless static page in black and white, laid out as a lab-notebook spec sheet: the headline result of each project, how it was measured and the verdict come first, then the detail. GitHub and LeetCode contribution heatmaps are drawn in greyscale, and a prerendered HTML copy of the content serves search engines and LLM crawlers. `index.html` loads `dist/content.json`, which `dist/render.js` renders with `dist/style.css`. A small Cloudflare Worker (`worker/index.js`) serves the LeetCode snapshot and the static files in `dist/`.
 
 ## Build
 
@@ -18,7 +18,7 @@ From the repo root:
 python3 -m http.server 4173 --directory dist
 ```
 
-Then open http://localhost:4173.
+Then open http://localhost:4173. (Plain `http.server` has no `/api/leetcode`; the page falls back to `dist/leetcode.json`.)
 
 ## Deploy (Cloudflare Workers)
 
@@ -38,14 +38,13 @@ Local preview, including `/api/leetcode`: `npx wrangler dev` (optional).
 
 All content lives in `dist/content.json`:
 
-- `profile`: name, role, bio lines, location, header links (`github`, `linkedin`, `email`, `resume`). `handle` is the GitHub username used for the contribution heatmap.
+- `profile`: name, role, tagline, status, header links (`github`, `leetcode`, `linkedin`, `email`, `resume`). `handle` is the GitHub username used for the contribution heatmap.
+- `projects`: `key` ({value, label}) is the headline figure in the Results ledger, `proof` is how it was measured, `tag` is the verdict. Add `url` only for public repos. A project without `key` shows n/a in the ledger.
 - `experience`: `start` and `end` as `YYYY-MM`. Omit `end` for a current role. Durations are computed automatically.
-- `wins`: shown as "awards", newest first. The first three are full entries (`highlight: true` colours the result, `source` adds a link); the rest become a compact list.
-- `projects`: add `url` only for public repos. `paint` picks the painting's palette (ember, umber, slate, plum, olive, ink, maroon, tobacco).
-- `education`, `credentials`: plain entries.
-- `skills`: `label` plus an optional `icon`, a devicon class from the pinned devicon v2.16.0 stylesheet. Entries without an icon show as text-only chips.
+- `wins`: recognition, newest first. `highlight: true` marks a result, `source` adds a link.
+- `building`, `education`, `credentials`, `skills`: plain entries.
 
-Markup lives in `dist/render.js`, which both `build.mjs` and the browser use, so the static page and any client refresh always match. The paintings are `dist/paint.js`: one shared WebGL context paints every `[data-paint]` holder (palette, composition and seed come from data attributes), the hero breathes and follows the pointer with a soft light, and project plates move while hovered. Each palette also has a flat CSS fallback in `dist/style.css`, so the page keeps its colours without JavaScript or WebGL, and nothing uses inline styles (the Worker's CSP forbids them). A project's palette is its `paint` field in `content.json`; case-study banners reuse it. The heatmaps, experience durations and scroll reveals are in `dist/app.js`. Templates are in `src/`; `src/og.html` is the source of `dist/og.png` (render it at 1200×630). `dist/paint.css` holds the engine's fade rules and `dist/motion.css` the page motion (cross-document View Transitions, sfumato reveals, link underlines), all off under prefers-reduced-motion. Fonts are self-hosted latin subsets in `dist/fonts/` (`fonts.css`), and `dist/hero-poster.<hash>.webp` is a still of the hero painting shown before WebGL paints; both are cached for a year by the Worker, so change them under a new file name. To preview with the production headers (CSP, caching), run `node design/serve.mjs` (the `design/` folder is not committed). The resume is `dist/Maadhav_VH_Resume.pdf`.
+Markup lives in `dist/render.js`, which both `build.mjs` and the browser use, so the static page and any client refresh always match. Case studies are `content/work/*.json`, rendered by `lib/work.mjs` with `src/work.template.html`. Templates are in `src/`. `dist/app.js` fills the two heatmaps (greyscale levels) and refreshes durations; the page is complete without it. Nothing uses inline styles (the Worker's CSP forbids them). Fonts are self-hosted latin subsets in `dist/fonts/` (IBM Plex Mono for figures and metadata, Hanken Grotesk for prose), and the Worker caches them for a year, so rename a file to change it. `src/og.html` is the source of `dist/og.png` (render it at 1200×630); the share image is still the older painted one. The resume is `dist/Maadhav_VH_Resume.pdf`.
 
 ## License
 
