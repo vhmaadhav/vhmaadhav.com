@@ -65,29 +65,19 @@
       "summary": "abstract accepted; full paper on Drift-Sense submitted."
     },
     {
+      "title": "Preprint, Zenodo: CoronarySafe",
+      "date": "2026-11",
+      "summary": "first author · pre-registered evaluation of label-free triage for coronary CTA segmentation."
+    },
+    {
       "title": "Tata Elxsi TELIPORT Season 4, Case 5",
       "date": "2026-11",
       "summary": "shortlisted for Round 2, with VehicleGPT (team lead)"
     },
     {
-      "title": "SEMICON India Hackathon 2026, Applied Materials track",
-      "date": "2026-09",
-      "summary": "Runner-up · ₹75,000."
-    },
-    {
-      "title": "Caterpillar Tech Challenge 2026",
-      "date": "2026-06",
-      "summary": "Top 10 of ~1,500 teams · Grand Finale, Chennai."
-    },
-    {
-      "title": "Schneider Electric Yuva Yodha, Challenge 3",
-      "date": "2026",
-      "summary": "selected for Phase 2, with DT Guardian."
-    },
-    {
       "title": "Arm × Bharat AI-SoC Challenge 2026–27",
       "date": "2026-10",
-      "summary": "shortlisted for on-device scam detection, as team lead."
+      "summary": "shortlisted for on-device scam detection, as team lead (Rakshak-Edge)"
     },
     {
       "title": "iQOO Hackathon 2026",
@@ -100,6 +90,11 @@
       "summary": "top 150 of 450+, build sprint."
     },
     {
+      "title": "SEMICON India Hackathon 2026, Applied Materials track",
+      "date": "2026-09",
+      "summary": "Runner-up · ₹75,000."
+    },
+    {
       "title": "ISRO Bharatiya Antariksh Hackathon",
       "date": "2026-08",
       "summary": "Grand Finale shortlist."
@@ -108,6 +103,16 @@
       "title": "Qualcomm Snapdragon Multiverse Hackathon",
       "date": "2026-07",
       "summary": "selected for on-site build."
+    },
+    {
+      "title": "Caterpillar Tech Challenge 2026",
+      "date": "2026-06",
+      "summary": "Top 10 of ~1,500 teams · Grand Finale, Chennai · interview shortlist."
+    },
+    {
+      "title": "Schneider Electric Yuva Yodha, Challenge 3",
+      "date": "2026",
+      "summary": "selected for Phase 2, with DT Guardian."
     },
     {
       "title": "Atomic Hacks (IIT Bombay × Rosatom)",
@@ -164,7 +169,7 @@
       "name": "redline",
       "description": "A batch-1 inference engine for one model on one GPU: Qwen3.8-27B on an AMD MI300X, Rust host and hand-written HIP kernels, no PyTorch at runtime.",
       "highlights": [
-        "1k-token prompts: 5.56 ms/token vs vLLM 6.98 and SGLang 6.67 · exact mode: speculation gives the same tokens as plain decoding",
+        "1k-token prompts: 5.56 ms/token vs vLLM 6.98 and SGLang 6.67 · exact mode: speculation gives the same tokens as plain decoding · matches the Hugging Face reference on 11 of 16 cases, tying the best SGLang mode",
         "public code"
       ],
       "keywords": [
@@ -173,6 +178,21 @@
       "url": "https://github.com/vhmaadhav/redline",
       "roles": [
         "co-developer (2-person team)"
+      ]
+    },
+    {
+      "name": "Rakshak-Edge",
+      "description": "Catches scam SMS and links on an Arm device, offline — and refuses explanations it can’t back up: a verifier drops any sentence citing evidence the detector did not find.",
+      "highlights": [
+        "verdict in 5.5 ms p50 on a Raspberry Pi 5 · SMS F1 0.98 on a 22,145-row campaign-disjoint test · 0.23% attack success across 9 perturbation families · Llama 3.2 1B (INT4) explainer via ExecuTorch · 2,000+ tests",
+        "public code"
+      ],
+      "keywords": [
+        "shortlisted · Arm × Bharat AI-SoC 2026–27"
+      ],
+      "url": "https://github.com/vhmaadhav/rakshak-edge",
+      "roles": [
+        "team lead"
       ]
     },
     {
@@ -332,6 +352,6 @@
   ],
   "meta": {
     "canonical": "https://vhmaadhav.com/resume.json",
-    "lastModified": "2026-12-07T06:43:19.929Z"
+    "lastModified": "2026-12-11T14:47:06.461Z"
   }
 }

@@ -42,7 +42,7 @@
       "name": "Maadhav V H — AI/ML Engineer · On-Device AI",
       "description": "AI/ML engineer from Coimbatore building small LLMs, vision and RAG systems that run on-device, on phone NPUs and Arm boards. SEMICON India 2026 runner-up.",
       "inLanguage": "en",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-11",
       "mainEntity": {
         "@id": "https://vhmaadhav.com/#person"
       }
@@ -86,15 +86,16 @@
       ],
       "award": [
         "IRIS 2027, Shaastra, IIT Madras (Springer LNEE) — abstract accepted; full paper on Drift-Sense submitted (Nov 2026)",
+        "Preprint, Zenodo: CoronarySafe — first author · pre-registered evaluation of label-free triage for coronary CTA segmentation (Nov 2026)",
         "Tata Elxsi TELIPORT Season 4, Case 5 — shortlisted for Round 2, with VehicleGPT (team lead) (Nov 2026)",
-        "SEMICON India Hackathon 2026, Applied Materials track — Runner-up · ₹75,000 (Sep 2026)",
-        "Caterpillar Tech Challenge 2026 — Top 10 of ~1,500 teams · Grand Finale, Chennai (Jun 2026)",
-        "Schneider Electric Yuva Yodha, Challenge 3 — selected for Phase 2, with DT Guardian (2026)",
-        "Arm × Bharat AI-SoC Challenge 2026–27 — shortlisted for on-device scam detection, as team lead (Oct 2026)",
+        "Arm × Bharat AI-SoC Challenge 2026–27 — shortlisted for on-device scam detection, as team lead (Rakshak-Edge) (Oct 2026)",
         "iQOO Hackathon 2026 — Grand Finale, 48-h build, Bengaluru (Oct 2026)",
         "Health-a-thon 2026 — top 150 of 450+, build sprint (Oct 2026)",
+        "SEMICON India Hackathon 2026, Applied Materials track — Runner-up · ₹75,000 (Sep 2026)",
         "ISRO Bharatiya Antariksh Hackathon — Grand Finale shortlist (Aug 2026)",
         "Qualcomm Snapdragon Multiverse Hackathon — selected for on-site build (Jul 2026)",
+        "Caterpillar Tech Challenge 2026 — Top 10 of ~1,500 teams · Grand Finale, Chennai · interview shortlist (Jun 2026)",
+        "Schneider Electric Yuva Yodha, Challenge 3 — selected for Phase 2, with DT Guardian (2026)",
         "Atomic Hacks (IIT Bombay × Rosatom) — finalist (2026)",
         "Ossomehacks 2.0, SRM IST — top 3, Web3 track (Mar 2025)"
       ],
@@ -147,6 +148,17 @@
       "description": "A batch-1 inference engine for one model on one GPU: Qwen3.8-27B on an AMD MI300X, Rust host and hand-written HIP kernels, no PyTorch at runtime.",
       "url": "https://vhmaadhav.com/#work",
       "codeRepository": "https://github.com/vhmaadhav/redline",
+      "author": {
+        "@id": "https://vhmaadhav.com/#person"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://vhmaadhav.com/#project-rakshak-edge",
+      "name": "Rakshak-Edge",
+      "description": "Catches scam SMS and links on an Arm device, offline — and refuses explanations it can’t back up: a verifier drops any sentence citing evidence the detector did not find.",
+      "url": "https://vhmaadhav.com/#work",
+      "codeRepository": "https://github.com/vhmaadhav/rakshak-edge",
       "author": {
         "@id": "https://vhmaadhav.com/#person"
       }
@@ -256,26 +268,33 @@
           <tr>
             <th scope="row" class="pname"><span class="no mono">04</span> redline</th>
             <td class="metric mono"><span class="v">5.56 ms/token</span></td>
-            <td class="measured"><span class="on">decode at 1,024-token prompts, one MI300X, batch 1</span><span class="proof">1k-token prompts: 5.56 ms/token vs vLLM 6.98 and SGLang 6.67 · exact mode: speculation gives the same tokens as plain decoding</span></td>
+            <td class="measured"><span class="on">decode at 1,024-token prompts, one MI300X, batch 1</span><span class="proof">1k-token prompts: 5.56 ms/token vs vLLM 6.98 and SGLang 6.67 · exact mode: speculation gives the same tokens as plain decoding · matches the Hugging Face reference on 11 of 16 cases, tying the best SGLang mode</span></td>
             <td class="verdict mono">release 1 · AMD MI300X</td>
             <td class="ilinks"><ul class="inline mono"><li><a href="https://github.com/vhmaadhav/redline" target="_blank" rel="noopener noreferrer">public code ↗</a></li></ul></td>
           </tr>
           <tr>
-            <th scope="row" class="pname"><span class="no mono">05</span> VehicleGPT</th>
+            <th scope="row" class="pname"><span class="no mono">05</span> Rakshak-Edge</th>
+            <td class="metric mono"><span class="v">5.5 ms</span></td>
+            <td class="measured"><span class="on">verdict on a Raspberry Pi 5, p50, fully offline</span><span class="proof">verdict in 5.5 ms p50 on a Raspberry Pi 5 · SMS F1 0.98 on a 22,145-row campaign-disjoint test · 0.23% attack success across 9 perturbation families · Llama 3.2 1B (INT4) explainer via ExecuTorch · 2,000+ tests</span></td>
+            <td class="verdict mono">shortlisted · Arm × Bharat AI-SoC 2026–27</td>
+            <td class="ilinks"><ul class="inline mono"><li><a href="https://github.com/vhmaadhav/rakshak-edge" target="_blank" rel="noopener noreferrer">public code ↗</a></li></ul></td>
+          </tr>
+          <tr>
+            <th scope="row" class="pname"><span class="no mono">06</span> VehicleGPT</th>
             <td class="metric mono"><span class="v">29.5% → 95.5%</span></td>
             <td class="measured"><span class="on">hybrid rules + small LLM on 200 questions</span><span class="proof">hybrid 29.5% → 95.5% on 200 q · best single model 82% @ 1.74 s, 2 cores / 2 GiB</span></td>
             <td class="verdict mono">Round 2 · Tata Elxsi TELIPORT S4</td>
             <td class="ilinks"><ul class="inline mono"><li><a href="/work/vehiclegpt/">case study</a></li><li><span class="quiet">code private (competition)</span></li></ul></td>
           </tr>
           <tr>
-            <th scope="row" class="pname"><span class="no mono">06</span> Mouna</th>
+            <th scope="row" class="pname"><span class="no mono">07</span> Mouna</th>
             <td class="metric mono"><span class="v">23% → 7%</span></td>
             <td class="measured"><span class="on">false utterances</span><span class="proof">false utterances 23% → 7% · Kannada top-1 75.3%</span></td>
             <td class="verdict mono">grand finale · iQOO 2026</td>
             <td class="ilinks"><ul class="inline mono"><li><span class="quiet">code private</span></li></ul></td>
           </tr>
           <tr>
-            <th scope="row" class="pname"><span class="no mono">07</span> DT Guardian</th>
+            <th scope="row" class="pname"><span class="no mono">08</span> DT Guardian</th>
             <td class="metric mono"><span class="v">−53%</span></td>
             <td class="measured"><span class="on">energy not served in a 6 h outage, 121.2 → 56.7 kWh</span><span class="proof">energy not served, 6 h outage: 121.2 → 56.7 kWh (−53%)</span></td>
             <td class="verdict mono">phase 2 · Schneider Yuva Yodha</td>
@@ -308,23 +327,29 @@
           <li class="proj" id="proj-04">
             <h3 class="proj-title"><span class="no mono">04</span> redline</h3>
             <p class="what">A batch-1 inference engine for one model on one GPU: Qwen3.8-27B on an AMD MI300X, Rust host and hand-written HIP kernels, no PyTorch at runtime.</p>
-            <dl class="spec mono"><div><dt>Role</dt><dd>co-developer (2-person team)</dd></div><div><dt>Award / tag</dt><dd>release 1 · AMD MI300X</dd></div><div><dt>Proof</dt><dd>1k-token prompts: 5.56 ms/token vs vLLM 6.98 and SGLang 6.67 · exact mode: speculation gives the same tokens as plain decoding</dd></div><div><dt>Status</dt><dd>public code ↗</dd></div></dl>
+            <dl class="spec mono"><div><dt>Role</dt><dd>co-developer (2-person team)</dd></div><div><dt>Award / tag</dt><dd>release 1 · AMD MI300X</dd></div><div><dt>Proof</dt><dd>1k-token prompts: 5.56 ms/token vs vLLM 6.98 and SGLang 6.67 · exact mode: speculation gives the same tokens as plain decoding · matches the Hugging Face reference on 11 of 16 cases, tying the best SGLang mode</dd></div><div><dt>Status</dt><dd>public code ↗</dd></div></dl>
             <ul class="inline mono links-row"><li><a href="https://github.com/vhmaadhav/redline" target="_blank" rel="noopener noreferrer">public code ↗</a></li></ul>
           </li>
           <li class="proj" id="proj-05">
-            <h3 class="proj-title"><span class="no mono">05</span> VehicleGPT</h3>
+            <h3 class="proj-title"><span class="no mono">05</span> Rakshak-Edge</h3>
+            <p class="what">Catches scam SMS and links on an Arm device, offline — and refuses explanations it can’t back up: a verifier drops any sentence citing evidence the detector did not find.</p>
+            <dl class="spec mono"><div><dt>Role</dt><dd>team lead</dd></div><div><dt>Award / tag</dt><dd>shortlisted · Arm × Bharat AI-SoC 2026–27</dd></div><div><dt>Proof</dt><dd>verdict in 5.5 ms p50 on a Raspberry Pi 5 · SMS F1 0.98 on a 22,145-row campaign-disjoint test · 0.23% attack success across 9 perturbation families · Llama 3.2 1B (INT4) explainer via ExecuTorch · 2,000+ tests</dd></div><div><dt>Status</dt><dd>public code ↗</dd></div></dl>
+            <ul class="inline mono links-row"><li><a href="https://github.com/vhmaadhav/rakshak-edge" target="_blank" rel="noopener noreferrer">public code ↗</a></li></ul>
+          </li>
+          <li class="proj" id="proj-06">
+            <h3 class="proj-title"><span class="no mono">06</span> VehicleGPT</h3>
             <p class="what">Ask a car about its own data: a small LLM answering from CAN logs, fully offline.</p>
             <dl class="spec mono"><div><dt>Role</dt><dd>team lead · benchmark harness</dd></div><div><dt>Award / tag</dt><dd>Round 2 · Tata Elxsi TELIPORT S4</dd></div><div><dt>Proof</dt><dd>hybrid 29.5% → 95.5% on 200 q · best single model 82% @ 1.74 s, 2 cores / 2 GiB</dd></div><div><dt>Status</dt><dd>code private (competition)</dd></div></dl>
             <ul class="inline mono links-row"><li><a href="/work/vehiclegpt/">case study</a></li><li><span class="quiet">code private (competition)</span></li></ul>
           </li>
-          <li class="proj" id="proj-06">
-            <h3 class="proj-title"><span class="no mono">06</span> Mouna</h3>
+          <li class="proj" id="proj-07">
+            <h3 class="proj-title"><span class="no mono">07</span> Mouna</h3>
             <p class="what">Speak by mouthing words — silent lip-reading turned into voice on a phone NPU, no internet.</p>
             <dl class="spec mono"><div><dt>Award / tag</dt><dd>grand finale · iQOO 2026</dd></div><div><dt>Proof</dt><dd>false utterances 23% → 7% · Kannada top-1 75.3%</dd></div><div><dt>Status</dt><dd>code private</dd></div></dl>
             <ul class="inline mono links-row"><li><span class="quiet">code private</span></li></ul>
           </li>
-          <li class="proj" id="proj-07">
-            <h3 class="proj-title"><span class="no mono">07</span> DT Guardian</h3>
+          <li class="proj" id="proj-08">
+            <h3 class="proj-title"><span class="no mono">08</span> DT Guardian</h3>
             <p class="what">Simulated edge controller for a 200 kVA transformer: MILP scheduling of battery, EV charging and pump loads.</p>
             <dl class="spec mono"><div><dt>Role</dt><dd>co-developer (2-person team)</dd></div><div><dt>Award / tag</dt><dd>phase 2 · Schneider Yuva Yodha</dd></div><div><dt>Proof</dt><dd>energy not served, 6 h outage: 121.2 → 56.7 kWh (−53%)</dd></div><div><dt>Status</dt><dd>code private (competition)</dd></div></dl>
             <ul class="inline mono links-row"><li><a href="/work/dt-guardian/">case study</a></li><li><span class="quiet">code private (competition)</span></li></ul>
@@ -333,12 +358,6 @@
       <section id="now" class="block" aria-labelledby="now-h">
         <h2 id="now-h" class="sec mono"><span class="num">03</span> Building now</h2>
         <ul class="build">
-          <li class="build-item">
-            <h3 class="build-title">Rakshak-Edge</h3>
-            <p class="what">Catches scam SMS and links on an Arm device, offline — and refuses explanations it can’t back up.</p>
-            <p class="st mono">system v1 frozen · phase 1 due 23 nov 2026 · Arm × Bharat AI-SoC · team lead</p>
-            <p class="code mono"><span class="quiet">code private until phase 1</span></p>
-          </li>
           <li class="build-item">
             <h3 class="build-title">Nitō</h3>
             <p class="what">A measurement-driven code optimizer for one exact chip: it measures what each instruction costs on a hybrid CPU’s fast and dense cores, then searches for the fastest machine code for each.</p>
@@ -402,7 +421,7 @@
       </section>
       <section id="experience" class="block" aria-labelledby="experience-h">
         <h2 id="experience-h" class="sec mono"><span class="num">04</span> Record</h2>
-        <div class="record-grid"><div><h3 class="sub mono">Experience</h3><dl class="kv"><div><dt class="mono"><time datetime="2025-08">Aug 2025</time> – <time datetime="2025-10">Oct 2025</time><br><span class="dur" data-start="2025-08" data-end="2025-10">3 months</span></dt><dd><strong class="role-name">Machine Learning Intern</strong><br>PhobosQ<span class="what">Built scikit-learn pipelines on clinical sensor data and compressed the models to run inference on resource-constrained hardware.</span></dd></div><div><dt class="mono"><time datetime="2025-12">Dec 2025</time> – <time datetime="2026-01">Jan 2026</time><br><span class="dur" data-start="2025-12" data-end="2026-01">2 months</span></dt><dd><strong class="role-name">Software Engineering Intern, Embedded Systems</strong><br>Enthu Technology Solutions<span class="what">Sensor data acquisition over UART/SPI/I²C with Wi-Fi, Bluetooth and LoRaWAN uplinks.</span></dd></div></dl></div><div><h3 class="sub mono">Recognition</h3><dl class="kv"><div><dt class="mono"><time datetime="2026-11">Nov 2026</time></dt><dd>IRIS 2027, Shaastra, IIT Madras (Springer LNEE)<span class="result">abstract accepted; full paper on Drift-Sense submitted</span> <a class="mono" href="https://github.com/vhmaadhav/ariadne-artifacts" target="_blank" rel="noopener noreferrer">source ↗</a></dd></div><div><dt class="mono"><time datetime="2026-11">Nov 2026</time></dt><dd>Tata Elxsi TELIPORT Season 4, Case 5<span class="result">shortlisted for Round 2, with VehicleGPT (team lead)</span></dd></div><div><dt class="mono"><time datetime="2026-09">Sep 2026</time></dt><dd>SEMICON India Hackathon 2026, Applied Materials track<span class="result hi">Runner-up · ₹75,000</span> <a class="mono" href="https://www.linkedin.com/posts/i4c-inter-institutional-inclusive-innovations-center_semicon-india-hackathon-winner-activity-7508135340235460610-f7fZ" target="_blank" rel="noopener noreferrer">source ↗</a></dd></div><div><dt class="mono"><time datetime="2026-06">Jun 2026</time></dt><dd>Caterpillar Tech Challenge 2026<span class="result hi">Top 10 of ~1,500 teams · Grand Finale, Chennai</span></dd></div><div><dt class="mono"><time datetime="2026">2026</time></dt><dd>Schneider Electric Yuva Yodha, Challenge 3<span class="result">selected for Phase 2, with DT Guardian</span></dd></div><div><dt class="mono"><time datetime="2026-10">Oct 2026</time></dt><dd>Arm × Bharat AI-SoC Challenge 2026–27<span class="result">shortlisted for on-device scam detection, as team lead</span></dd></div><div><dt class="mono"><time datetime="2026-10">Oct 2026</time></dt><dd>iQOO Hackathon 2026<span class="result">Grand Finale, 48-h build, Bengaluru</span></dd></div><div><dt class="mono"><time datetime="2026-10">Oct 2026</time></dt><dd>Health-a-thon 2026<span class="result">top 150 of 450+, build sprint</span></dd></div><div><dt class="mono"><time datetime="2026-08">Aug 2026</time></dt><dd>ISRO Bharatiya Antariksh Hackathon<span class="result">Grand Finale shortlist</span></dd></div><div><dt class="mono"><time datetime="2026-07">Jul 2026</time></dt><dd>Qualcomm Snapdragon Multiverse Hackathon<span class="result">selected for on-site build</span></dd></div><div><dt class="mono"><time datetime="2026">2026</time></dt><dd>Atomic Hacks (IIT Bombay × Rosatom)<span class="result">finalist</span></dd></div><div><dt class="mono"><time datetime="2025-03">Mar 2025</time></dt><dd>Ossomehacks 2.0, SRM IST<span class="result">top 3, Web3 track</span></dd></div></dl></div><div><h3 class="sub mono">Education</h3><dl class="kv"><div><dt class="mono">2024 – 2028</dt><dd><strong class="role-name">KPR Institute of Engineering and Technology, Coimbatore</strong><br>B.E. ECE · Honours in IoT for Smart Systems · CGPA 8.43</dd></div></dl><h3 class="sub mono">Credentials</h3><ul class="plain"><li>Bosch EMS &amp; Vehicle Networking</li><li>NPTEL Industry 4.0 &amp; IIoT</li><li>NPTEL · Electronic Systems for Cancer Diagnosis (IIT Madras, 2026)</li><li>AWS AI &amp; ML Scholars 2026</li><li>IEEE member</li></ul></div></div>
+        <div class="record-grid"><div><h3 class="sub mono">Experience</h3><dl class="kv"><div><dt class="mono"><time datetime="2025-08">Aug 2025</time> – <time datetime="2025-10">Oct 2025</time><br><span class="dur" data-start="2025-08" data-end="2025-10">3 months</span></dt><dd><strong class="role-name">Machine Learning Intern</strong><br>PhobosQ<span class="what">Built scikit-learn pipelines on clinical sensor data and compressed the models to run inference on resource-constrained hardware.</span></dd></div><div><dt class="mono"><time datetime="2025-12">Dec 2025</time> – <time datetime="2026-01">Jan 2026</time><br><span class="dur" data-start="2025-12" data-end="2026-01">2 months</span></dt><dd><strong class="role-name">Software Engineering Intern, Embedded Systems</strong><br>Enthu Technology Solutions<span class="what">Sensor data acquisition over UART/SPI/I²C with Wi-Fi, Bluetooth and LoRaWAN uplinks.</span></dd></div></dl></div><div><h3 class="sub mono">Recognition</h3><dl class="kv"><div><dt class="mono"><time datetime="2026-11">Nov 2026</time></dt><dd>IRIS 2027, Shaastra, IIT Madras (Springer LNEE)<span class="result">abstract accepted; full paper on Drift-Sense submitted</span> <a class="mono" href="https://github.com/vhmaadhav/ariadne-artifacts" target="_blank" rel="noopener noreferrer">source ↗</a></dd></div><div><dt class="mono"><time datetime="2026-11">Nov 2026</time></dt><dd>Preprint, Zenodo: CoronarySafe<span class="result">first author · pre-registered evaluation of label-free triage for coronary CTA segmentation</span> <a class="mono" href="https://doi.org/10.5281/zenodo.24269057" target="_blank" rel="noopener noreferrer">source ↗</a></dd></div><div><dt class="mono"><time datetime="2026-11">Nov 2026</time></dt><dd>Tata Elxsi TELIPORT Season 4, Case 5<span class="result">shortlisted for Round 2, with VehicleGPT (team lead)</span></dd></div><div><dt class="mono"><time datetime="2026-10">Oct 2026</time></dt><dd>Arm × Bharat AI-SoC Challenge 2026–27<span class="result">shortlisted for on-device scam detection, as team lead (Rakshak-Edge)</span> <a class="mono" href="https://github.com/vhmaadhav/rakshak-edge" target="_blank" rel="noopener noreferrer">source ↗</a></dd></div><div><dt class="mono"><time datetime="2026-10">Oct 2026</time></dt><dd>iQOO Hackathon 2026<span class="result">Grand Finale, 48-h build, Bengaluru</span></dd></div><div><dt class="mono"><time datetime="2026-10">Oct 2026</time></dt><dd>Health-a-thon 2026<span class="result">top 150 of 450+, build sprint</span></dd></div><div><dt class="mono"><time datetime="2026-09">Sep 2026</time></dt><dd>SEMICON India Hackathon 2026, Applied Materials track<span class="result hi">Runner-up · ₹75,000</span> <a class="mono" href="https://www.linkedin.com/posts/i4c-inter-institutional-inclusive-innovations-center_semicon-india-hackathon-winner-activity-7508135340235460610-f7fZ" target="_blank" rel="noopener noreferrer">source ↗</a></dd></div><div><dt class="mono"><time datetime="2026-08">Aug 2026</time></dt><dd>ISRO Bharatiya Antariksh Hackathon<span class="result">Grand Finale shortlist</span></dd></div><div><dt class="mono"><time datetime="2026-07">Jul 2026</time></dt><dd>Qualcomm Snapdragon Multiverse Hackathon<span class="result">selected for on-site build</span></dd></div><div><dt class="mono"><time datetime="2026-06">Jun 2026</time></dt><dd>Caterpillar Tech Challenge 2026<span class="result hi">Top 10 of ~1,500 teams · Grand Finale, Chennai · interview shortlist</span></dd></div><div><dt class="mono"><time datetime="2026">2026</time></dt><dd>Schneider Electric Yuva Yodha, Challenge 3<span class="result">selected for Phase 2, with DT Guardian</span></dd></div><div><dt class="mono"><time datetime="2026">2026</time></dt><dd>Atomic Hacks (IIT Bombay × Rosatom)<span class="result">finalist</span></dd></div><div><dt class="mono"><time datetime="2025-03">Mar 2025</time></dt><dd>Ossomehacks 2.0, SRM IST<span class="result">top 3, Web3 track</span></dd></div></dl></div><div><h3 class="sub mono">Education</h3><dl class="kv"><div><dt class="mono">2024 – 2028</dt><dd><strong class="role-name">KPR Institute of Engineering and Technology, Coimbatore</strong><br>B.E. ECE · Honours in IoT for Smart Systems · CGPA 8.43</dd></div></dl><h3 class="sub mono">Credentials</h3><ul class="plain"><li>Bosch EMS &amp; Vehicle Networking</li><li>NPTEL Industry 4.0 &amp; IIoT</li><li>NPTEL · Electronic Systems for Cancer Diagnosis (IIT Madras, 2026)</li><li>AWS AI &amp; ML Scholars 2026</li><li>IEEE member</li></ul></div></div>
       </section>
       <section id="stack" class="block" aria-labelledby="stack-h">
         <h2 id="stack-h" class="sec mono"><span class="num">05</span> Skills</h2>

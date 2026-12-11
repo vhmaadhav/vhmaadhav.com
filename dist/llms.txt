@@ -8,14 +8,14 @@ I build ML systems — small LLMs, vision models, RAG — and get them running o
 - [DriftSense](https://vhmaadhav.com/work/driftsense/): Finds where a wafer-inspection microscope actually is — under unknown 8–12× zoom and ±5° rotation — or says the pattern isn’t there. Result: match F1 0.91 on 2,250 pairs · CAD-to-SEM within 1 px on 600.
 - [CoronarySafe](https://github.com/vhmaadhav/coronarysafe): Label-free quality control for AI coronary-artery reconstructions from CT angiography: ranks scans so a reviewer checking a fixed 20% catches the critical failures that Dice hides. Result: sealed test, unseen segmenter: 29 of 64 critical failures in 32 of 160 reviews (best rule: 25) · normalised recall 0.906 · pre-registered. Preprint: [Simple topology does most of the work: a pre-registered evaluation of label-free triage for critical failures in coronary CTA segmentation](https://doi.org/10.5281/zenodo.24269057).
 - [AortaMix](https://huggingface.co/datasets/vhmaadhav/aortamix-vaecmo-simdata): To our knowledge the first public simulation dataset of blood mixing in the aorta during peripheral VA-ECMO: adults at 50, 75 and 90% support, plus a child with a neck cannula. Research simulations of an idealized aorta, not for clinical use. Result: 3D spectral-element CFD (nekRS on an AMD MI300X) + 6,011 lumped-model samples · interactive viewer · short runs: the mixing zone had not settled at high support.
-- [redline](https://github.com/vhmaadhav/redline): A batch-1 inference engine for one model on one GPU: Qwen3.8-27B on an AMD MI300X, Rust host and hand-written HIP kernels, no PyTorch at runtime. Result: 1k-token prompts: 5.56 ms/token vs vLLM 6.98 and SGLang 6.67 · exact mode: speculation gives the same tokens as plain decoding.
+- [redline](https://github.com/vhmaadhav/redline): A batch-1 inference engine for one model on one GPU: Qwen3.8-27B on an AMD MI300X, Rust host and hand-written HIP kernels, no PyTorch at runtime. Result: 1k-token prompts: 5.56 ms/token vs vLLM 6.98 and SGLang 6.67 · exact mode: speculation gives the same tokens as plain decoding · matches the Hugging Face reference on 11 of 16 cases, tying the best SGLang mode.
+- [Rakshak-Edge](https://github.com/vhmaadhav/rakshak-edge): Catches scam SMS and links on an Arm device, offline — and refuses explanations it can’t back up: a verifier drops any sentence citing evidence the detector did not find. Result: verdict in 5.5 ms p50 on a Raspberry Pi 5 · SMS F1 0.98 on a 22,145-row campaign-disjoint test · 0.23% attack success across 9 perturbation families · Llama 3.2 1B (INT4) explainer via ExecuTorch · 2,000+ tests.
 - [VehicleGPT](https://vhmaadhav.com/work/vehiclegpt/): Ask a car about its own data: a small LLM answering from CAN logs, fully offline. Result: hybrid 29.5% → 95.5% on 200 q · best single model 82% @ 1.74 s, 2 cores / 2 GiB.
 - [Mouna](https://vhmaadhav.com/#work): Speak by mouthing words — silent lip-reading turned into voice on a phone NPU, no internet. Result: false utterances 23% → 7% · Kannada top-1 75.3%.
 - [DT Guardian](https://vhmaadhav.com/work/dt-guardian/): Simulated edge controller for a 200 kVA transformer: MILP scheduling of battery, EV charging and pump loads. Result: energy not served, 6 h outage: 121.2 → 56.7 kWh (−53%)
 - Also public on GitHub: [embeddinggemma-mobile-benchmark](https://github.com/vhmaadhav/embeddinggemma-mobile-benchmark), [hiver-email-suggested-response](https://github.com/vhmaadhav/hiver-email-suggested-response), [invoiceguard](https://github.com/vhmaadhav/invoiceguard), [claimdesk](https://github.com/vhmaadhav/claimdesk).
 
 ## Currently working
-- [Rakshak-Edge](https://vhmaadhav.com/#now): Catches scam SMS and links on an Arm device, offline — and refuses explanations it can’t back up. Status: system v1 frozen · phase 1 due 23 nov 2026 · Arm × Bharat AI-SoC · team lead.
 - [Nitō](https://vhmaadhav.com/#now): A measurement-driven code optimizer for one exact chip: it measures what each instruction costs on a hybrid CPU’s fast and dense cores, then searches for the fastest machine code for each. Status: phase 0 done · per-core instruction cost table · Rust · Ryzen AI 7 350 (Zen 5 + Zen 5c)
 - [Interfacial Heat Transport Prediction](https://vhmaadhav.com/#now): A model for how well heat crosses the boundary between two solids, which has to beat the standard mismatch models on interfaces it has never seen. Status: benchmark · physics baseline vs ML on leave-one-material-out splits · Discovered Materials Grand Challenge.
 - [Low-Cost Axial-Flow Ventricular Assist Device](https://vhmaadhav.com/#now): A cheap, magnetically coupled axial-flow blood pump with a see-through housing, so clots can be seen forming. A benchtop research prototype, built with a mechanical engineering student and a doctor as clinical advisor. Status: phase 0 · CAD + CFD · water and blood-analogue tests only.
@@ -29,15 +29,16 @@ I build ML systems — small LLMs, vision models, RAG — and get them running o
 
 ## Awards
 - Nov 2026: IRIS 2027, Shaastra, IIT Madras (Springer LNEE). abstract accepted; full paper on Drift-Sense submitted. ([source](https://github.com/vhmaadhav/ariadne-artifacts))
+- Nov 2026: Preprint, Zenodo: CoronarySafe. first author · pre-registered evaluation of label-free triage for coronary CTA segmentation. ([source](https://doi.org/10.5281/zenodo.24269057))
 - Nov 2026: Tata Elxsi TELIPORT Season 4, Case 5. shortlisted for Round 2, with VehicleGPT (team lead)
-- Sep 2026: SEMICON India Hackathon 2026, Applied Materials track. Runner-up · ₹75,000. ([source](https://www.linkedin.com/posts/i4c-inter-institutional-inclusive-innovations-center_semicon-india-hackathon-winner-activity-7508135340235460610-f7fZ))
-- Jun 2026: Caterpillar Tech Challenge 2026. Top 10 of ~1,500 teams · Grand Finale, Chennai.
-- 2026: Schneider Electric Yuva Yodha, Challenge 3. selected for Phase 2, with DT Guardian.
-- Oct 2026: Arm × Bharat AI-SoC Challenge 2026–27. shortlisted for on-device scam detection, as team lead.
+- Oct 2026: Arm × Bharat AI-SoC Challenge 2026–27. shortlisted for on-device scam detection, as team lead (Rakshak-Edge) ([source](https://github.com/vhmaadhav/rakshak-edge))
 - Oct 2026: iQOO Hackathon 2026. Grand Finale, 48-h build, Bengaluru.
 - Oct 2026: Health-a-thon 2026. top 150 of 450+, build sprint.
+- Sep 2026: SEMICON India Hackathon 2026, Applied Materials track. Runner-up · ₹75,000. ([source](https://www.linkedin.com/posts/i4c-inter-institutional-inclusive-innovations-center_semicon-india-hackathon-winner-activity-7508135340235460610-f7fZ))
 - Aug 2026: ISRO Bharatiya Antariksh Hackathon. Grand Finale shortlist.
 - Jul 2026: Qualcomm Snapdragon Multiverse Hackathon. selected for on-site build.
+- Jun 2026: Caterpillar Tech Challenge 2026. Top 10 of ~1,500 teams · Grand Finale, Chennai · interview shortlist.
+- 2026: Schneider Electric Yuva Yodha, Challenge 3. selected for Phase 2, with DT Guardian.
 - 2026: Atomic Hacks (IIT Bombay × Rosatom). finalist.
 - Mar 2025: Ossomehacks 2.0, SRM IST. top 3, Web3 track.
 

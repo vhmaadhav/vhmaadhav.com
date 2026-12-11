@@ -72,31 +72,20 @@
     },
     {
       "date": "Nov 2026",
+      "event": "Preprint, Zenodo: CoronarySafe",
+      "result": "first author · pre-registered evaluation of label-free triage for coronary CTA segmentation",
+      "source": "https://doi.org/10.5281/zenodo.24269057"
+    },
+    {
+      "date": "Nov 2026",
       "event": "Tata Elxsi TELIPORT Season 4, Case 5",
       "result": "shortlisted for Round 2, with VehicleGPT (team lead)"
     },
     {
-      "date": "Sep 2026",
-      "event": "SEMICON India Hackathon 2026, Applied Materials track",
-      "result": "Runner-up · ₹75,000",
-      "highlight": true,
-      "source": "https://www.linkedin.com/posts/i4c-inter-institutional-inclusive-innovations-center_semicon-india-hackathon-winner-activity-7508135340235460610-f7fZ"
-    },
-    {
-      "date": "Jun 2026",
-      "event": "Caterpillar Tech Challenge 2026",
-      "result": "Top 10 of ~1,500 teams · Grand Finale, Chennai",
-      "highlight": true
-    },
-    {
-      "date": "2026",
-      "event": "Schneider Electric Yuva Yodha, Challenge 3",
-      "result": "selected for Phase 2, with DT Guardian"
-    },
-    {
       "date": "Oct 2026",
       "event": "Arm × Bharat AI-SoC Challenge 2026–27",
-      "result": "shortlisted for on-device scam detection, as team lead"
+      "result": "shortlisted for on-device scam detection, as team lead (Rakshak-Edge)",
+      "source": "https://github.com/vhmaadhav/rakshak-edge"
     },
     {
       "date": "Oct 2026",
@@ -109,6 +98,13 @@
       "result": "top 150 of 450+, build sprint"
     },
     {
+      "date": "Sep 2026",
+      "event": "SEMICON India Hackathon 2026, Applied Materials track",
+      "result": "Runner-up · ₹75,000",
+      "highlight": true,
+      "source": "https://www.linkedin.com/posts/i4c-inter-institutional-inclusive-innovations-center_semicon-india-hackathon-winner-activity-7508135340235460610-f7fZ"
+    },
+    {
       "date": "Aug 2026",
       "event": "ISRO Bharatiya Antariksh Hackathon",
       "result": "Grand Finale shortlist"
@@ -117,6 +113,17 @@
       "date": "Jul 2026",
       "event": "Qualcomm Snapdragon Multiverse Hackathon",
       "result": "selected for on-site build"
+    },
+    {
+      "date": "Jun 2026",
+      "event": "Caterpillar Tech Challenge 2026",
+      "result": "Top 10 of ~1,500 teams · Grand Finale, Chennai · interview shortlist",
+      "highlight": true
+    },
+    {
+      "date": "2026",
+      "event": "Schneider Electric Yuva Yodha, Challenge 3",
+      "result": "selected for Phase 2, with DT Guardian"
     },
     {
       "date": "2026",
@@ -177,12 +184,23 @@
       "title": "redline",
       "paint": "ink",
       "what": "A batch-1 inference engine for one model on one GPU: Qwen3.8-27B on an AMD MI300X, Rust host and hand-written HIP kernels, no PyTorch at runtime.",
-      "proof": "1k-token prompts: 5.56 ms/token vs vLLM 6.98 and SGLang 6.67 · exact mode: speculation gives the same tokens as plain decoding",
+      "proof": "1k-token prompts: 5.56 ms/token vs vLLM 6.98 and SGLang 6.67 · exact mode: speculation gives the same tokens as plain decoding · matches the Hugging Face reference on 11 of 16 cases, tying the best SGLang mode",
       "tag": "release 1 · AMD MI300X",
       "key": { "value": "5.56 ms/token", "label": "decode at 1,024-token prompts, one MI300X, batch 1" },
       "role": "co-developer (2-person team)",
       "code": "public code ↗",
       "url": "https://github.com/vhmaadhav/redline"
+    },
+    {
+      "title": "Rakshak-Edge",
+      "paint": "slate",
+      "what": "Catches scam SMS and links on an Arm device, offline — and refuses explanations it can’t back up: a verifier drops any sentence citing evidence the detector did not find.",
+      "proof": "verdict in 5.5 ms p50 on a Raspberry Pi 5 · SMS F1 0.98 on a 22,145-row campaign-disjoint test · 0.23% attack success across 9 perturbation families · Llama 3.2 1B (INT4) explainer via ExecuTorch · 2,000+ tests",
+      "tag": "shortlisted · Arm × Bharat AI-SoC 2026–27",
+      "key": { "value": "5.5 ms", "label": "verdict on a Raspberry Pi 5, p50, fully offline" },
+      "role": "team lead",
+      "code": "public code ↗",
+      "url": "https://github.com/vhmaadhav/rakshak-edge"
     },
     {
       "title": "VehicleGPT",
@@ -219,12 +237,6 @@
     }
   ],
   "building": [
-    {
-      "title": "Rakshak-Edge",
-      "what": "Catches scam SMS and links on an Arm device, offline — and refuses explanations it can’t back up.",
-      "status": "system v1 frozen · phase 1 due 23 nov 2026 · Arm × Bharat AI-SoC · team lead",
-      "code": "code private until phase 1"
-    },
     {
       "title": "Nitō",
       "what": "A measurement-driven code optimizer for one exact chip: it measures what each instruction costs on a hybrid CPU’s fast and dense cores, then searches for the fastest machine code for each.",
