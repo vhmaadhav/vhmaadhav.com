@@ -40,6 +40,11 @@ const CSP = [
   'upgrade-insecure-requests'
 ].join('; ');
 
+// The AortaMix viewer mirror (dist/aortamix/) sets a few inline style attributes,
+// including bar widths it computes at runtime. Allow inline style attributes there only.
+const VIEWER_PREFIX = '/aortamix/';
+const VIEWER_CSP = CSP.replace("style-src 'self'", "style-src-attr 'unsafe-inline'; style-src 'self'");
+
 const SECURITY_HEADERS = {
   'Content-Security-Policy': CSP,
   'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -63,14 +68,15 @@ export default {
       return secure(await leetcode(request, env, ctx));
     }
 
-    return secure(await assets(request, env));
+    return secure(await assets(request, env), url.pathname);
   }
 };
 
 // Copies a response and adds the security headers. The source may have immutable headers.
-function secure(res) {
+function secure(res, pathname = '') {
   const out = new Response(res.body, { status: res.status, statusText: res.statusText, headers: res.headers });
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) out.headers.set(name, value);
+  if (pathname.startsWith(VIEWER_PREFIX)) out.headers.set('Content-Security-Policy', VIEWER_CSP);
   return out;
 }
 

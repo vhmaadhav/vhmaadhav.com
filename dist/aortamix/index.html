@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AortaMix Viewer</title>
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<header>
+  <h1>AortaMix: where ECMO blood and heart blood meet in the aorta</h1>
+  <div class="sub">Interactive viewer for the public VA-ECMO aortic mixing simulation dataset (3D CFD, nekRS). Choose a case and play one heartbeat.</div>
+  <div class="links" style="margin-top:6px">
+    <a href="https://huggingface.co/datasets/vhmaadhav/aortamix-vaecmo-simdata" target="_blank" rel="noopener">Dataset</a>
+    <a href="report/AortaMix_technical_report_v1.pdf" target="_blank" rel="noopener">2-page technical report (PDF)</a>
+    <a href="report/AortaMix_medtech_report_v1.pdf" target="_blank" rel="noopener">Full medico-technical report (PDF, 9 pages)</a>
+  </div>
+  <div class="note" style="margin-top:6px;padding:6px 10px;border:1px solid var(--line);border-radius:6px">Temporary mirror. The Hugging Face dataset and Space are currently unavailable. The viewer and reports below are complete; the raw 26.7&nbsp;GB simulation files will be linked again once access is restored.</div>
+  <div class="disc">Research use only. These are simulations of an idealized aorta, not patient data, and must not be used for clinical decisions. Adult runs cover 3–4.5 heartbeats, so the mixing zone was still moving at 75–90% support.</div>
+</header>
+<main>
+  <section class="panel cases" id="cases"><h2>Cases</h2></section>
+  <section style="display:flex;flex-direction:column;gap:16px">
+    <div class="panel">
+      <div class="kpi" id="kpi"></div>
+      <div class="grid2">
+        <div class="vis">
+          <div class="seg" id="mode"><button data-m="c" class="on">Blood origin</button> <button data-m="speed">Speed</button></div>
+          <canvas class="field" id="field"></canvas>
+          <canvas class="cbar" id="cbar" width="300" height="10"></canvas>
+          <div class="cbl" id="cbl"><span>heart blood</span><span>mixed</span><span>ECMO blood</span></div>
+          <div class="ctrl"><button id="play" class="seg">▶</button><input id="ph" type="range" min="0" max="23" value="0"><span id="phl" class="note"></span></div>
+          <div class="note">Mid-plane cut through the aorta (visceral branch points out of the plane).</div>
+        </div>
+        <div>
+          <h2>Mixing zone over the heartbeat</h2>
+          <canvas class="plot" id="ws"></canvas>
+          <div class="note">Distance from the aortic valve along the centreline (cm). Smaller values are closer to the heart. The dot marks the current phase.</div>
+          <h2 style="margin-top:12px">ECMO blood reaching each branch (this phase)</h2>
+          <table id="br"></table>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Flows and pressures (last simulated heartbeat)</h2>
+      <div class="grid2" style="grid-template-columns:1fr 1fr">
+        <div><canvas class="plot" id="qplot"></canvas><div class="note">Flow (mL/s): positive = leaving the aorta, negative = entering (heart, ECMO). The dashed line is the total and should stay at 0.</div></div>
+        <div><canvas class="plot" id="pplot"></canvas><div class="note">Windkessel outlet pressures (mmHg).</div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Physics checks for this case</h2>
+      <table id="chk"></table>
+    </div>
+  </section>
+</main>
+<script src="viewer.js"></script>
+</body></html>
