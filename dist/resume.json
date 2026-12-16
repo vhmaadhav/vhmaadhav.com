@@ -127,6 +127,21 @@
   ],
   "projects": [
     {
+      "name": "Wellfield",
+      "description": "A fixed-memory long-context engine for 3B models: a million tokens through Nanbeige4.3-3B on one free T4, with a KV cache that never grows.",
+      "highlights": [
+        "1M-token document read in 17.4 min on one Kaggle T4 · KV cache 400 MiB at 32K, 128K and 1M (full fp16 KV at 1M: ~176 GiB, computed) · 15/15 needles at 1M (Modal T4)",
+        "public code"
+      ],
+      "keywords": [
+        "release v1 · open source"
+      ],
+      "url": "https://vhmaadhav.com/work/wellfield/",
+      "roles": [
+        "co-developer (2-person team)"
+      ]
+    },
+    {
       "name": "DriftSense",
       "description": "Finds where a wafer-inspection microscope actually is — under unknown 8–12× zoom and ±5° rotation — or says the pattern isn’t there.",
       "highlights": [
@@ -352,6 +367,6 @@
   ],
   "meta": {
     "canonical": "https://vhmaadhav.com/resume.json",
-    "lastModified": "2026-12-11T14:47:06.461Z"
+    "lastModified": "2026-12-16T09:44:53.033Z"
   }
 }

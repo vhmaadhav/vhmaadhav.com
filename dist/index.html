@@ -42,7 +42,7 @@
       "name": "Maadhav V H — AI/ML Engineer · On-Device AI",
       "description": "AI/ML engineer from Coimbatore building small LLMs, vision and RAG systems that run on-device, on phone NPUs and Arm boards. SEMICON India 2026 runner-up.",
       "inLanguage": "en",
-      "dateModified": "2026-12-11",
+      "dateModified": "2026-12-16",
       "mainEntity": {
         "@id": "https://vhmaadhav.com/#person"
       }
@@ -104,6 +104,17 @@
         "https://linkedin.com/in/vhmaadhav",
         "https://leetcode.com/u/vhmaadhav/"
       ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://vhmaadhav.com/#project-wellfield",
+      "name": "Wellfield",
+      "description": "A fixed-memory long-context engine for 3B models: a million tokens through Nanbeige4.3-3B on one free T4, with a KV cache that never grows.",
+      "url": "https://vhmaadhav.com/work/wellfield/",
+      "codeRepository": "https://github.com/vhmaadhav/wellfield",
+      "author": {
+        "@id": "https://vhmaadhav.com/#person"
+      }
     },
     {
       "@type": "SoftwareSourceCode",
@@ -245,56 +256,63 @@
           </thead>
           <tbody>
           <tr>
-            <th scope="row" class="pname"><span class="no mono">01</span> DriftSense</th>
+            <th scope="row" class="pname"><span class="no mono">01</span> Wellfield</th>
+            <td class="metric mono"><span class="v">400 MiB</span></td>
+            <td class="measured"><span class="on">KV cache at 1M tokens on one T4</span><span class="proof">1M-token document read in 17.4 min on one Kaggle T4 · KV cache 400 MiB at 32K, 128K and 1M (full fp16 KV at 1M: ~176 GiB, computed) · 15/15 needles at 1M (Modal T4)</span></td>
+            <td class="verdict mono">release v1 · open source</td>
+            <td class="ilinks"><ul class="inline mono"><li><a href="/work/wellfield/">case study</a></li><li><a href="https://github.com/vhmaadhav/wellfield" target="_blank" rel="noopener noreferrer">public code ↗</a></li></ul></td>
+          </tr>
+          <tr>
+            <th scope="row" class="pname"><span class="no mono">02</span> DriftSense</th>
             <td class="metric mono"><span class="v">F1 0.91</span></td>
             <td class="measured"><span class="on">match / reject on 2,250 pairs</span><span class="proof">match F1 0.91 on 2,250 pairs · CAD-to-SEM within 1 px on 600</span></td>
             <td class="verdict mono">runner-up · SEMICON India 2026</td>
             <td class="ilinks"><ul class="inline mono"><li><a href="/work/driftsense/">case study</a></li><li><a href="https://github.com/vhmaadhav/semicon-driftsense" target="_blank" rel="noopener noreferrer">public code ↗</a></li></ul></td>
           </tr>
           <tr>
-            <th scope="row" class="pname"><span class="no mono">02</span> CoronarySafe</th>
+            <th scope="row" class="pname"><span class="no mono">03</span> CoronarySafe</th>
             <td class="metric mono"><span class="v">0.906</span></td>
             <td class="measured"><span class="on">normalised recall of critical failures at a 20% review budget</span><span class="proof">sealed test, unseen segmenter: 29 of 64 critical failures in 32 of 160 reviews (best rule: 25) · normalised recall 0.906 · pre-registered</span></td>
             <td class="verdict mono">preprint · pre-registered</td>
             <td class="ilinks"><ul class="inline mono"><li><a href="https://doi.org/10.5281/zenodo.24269057" target="_blank" rel="noopener noreferrer" title="Simple topology does most of the work: a pre-registered evaluation of label-free triage for critical failures in coronary CTA segmentation">preprint</a></li><li><a href="https://github.com/vhmaadhav/coronarysafe" target="_blank" rel="noopener noreferrer">public code ↗</a></li></ul></td>
           </tr>
           <tr>
-            <th scope="row" class="pname"><span class="no mono">03</span> AortaMix</th>
+            <th scope="row" class="pname"><span class="no mono">04</span> AortaMix</th>
             <td class="metric mono"><span class="v">6,011</span></td>
             <td class="measured"><span class="on">lumped-model samples, alongside 3D CFD runs</span><span class="proof">3D spectral-element CFD (nekRS on an AMD MI300X) + 6,011 lumped-model samples · interactive viewer · short runs: the mixing zone had not settled at high support</span></td>
             <td class="verdict mono">open dataset · CC BY 4.0</td>
             <td class="ilinks"><ul class="inline mono"><li><a href="https://huggingface.co/spaces/vhmaadhav/aortamix-viewer" target="_blank" rel="noopener noreferrer">viewer ↗</a></li><li><a href="https://huggingface.co/datasets/vhmaadhav/aortamix-vaecmo-simdata/resolve/main/report/AortaMix_technical_report_v1.pdf" target="_blank" rel="noopener noreferrer">2-page report ↗</a></li><li><a href="https://huggingface.co/datasets/vhmaadhav/aortamix-vaecmo-simdata" target="_blank" rel="noopener noreferrer">dataset ↗</a></li></ul></td>
           </tr>
           <tr>
-            <th scope="row" class="pname"><span class="no mono">04</span> redline</th>
+            <th scope="row" class="pname"><span class="no mono">05</span> redline</th>
             <td class="metric mono"><span class="v">5.56 ms/token</span></td>
             <td class="measured"><span class="on">decode at 1,024-token prompts, one MI300X, batch 1</span><span class="proof">1k-token prompts: 5.56 ms/token vs vLLM 6.98 and SGLang 6.67 · exact mode: speculation gives the same tokens as plain decoding · matches the Hugging Face reference on 11 of 16 cases, tying the best SGLang mode</span></td>
             <td class="verdict mono">release 1 · AMD MI300X</td>
             <td class="ilinks"><ul class="inline mono"><li><a href="https://github.com/vhmaadhav/redline" target="_blank" rel="noopener noreferrer">public code ↗</a></li></ul></td>
           </tr>
           <tr>
-            <th scope="row" class="pname"><span class="no mono">05</span> Rakshak-Edge</th>
+            <th scope="row" class="pname"><span class="no mono">06</span> Rakshak-Edge</th>
             <td class="metric mono"><span class="v">5.5 ms</span></td>
             <td class="measured"><span class="on">verdict on a Raspberry Pi 5, p50, fully offline</span><span class="proof">verdict in 5.5 ms p50 on a Raspberry Pi 5 · SMS F1 0.98 on a 22,145-row campaign-disjoint test · 0.23% attack success across 9 perturbation families · Llama 3.2 1B (INT4) explainer via ExecuTorch · 2,000+ tests</span></td>
             <td class="verdict mono">shortlisted · Arm × Bharat AI-SoC 2026–27</td>
             <td class="ilinks"><ul class="inline mono"><li><a href="https://github.com/vhmaadhav/rakshak-edge" target="_blank" rel="noopener noreferrer">public code ↗</a></li></ul></td>
           </tr>
           <tr>
-            <th scope="row" class="pname"><span class="no mono">06</span> VehicleGPT</th>
+            <th scope="row" class="pname"><span class="no mono">07</span> VehicleGPT</th>
             <td class="metric mono"><span class="v">29.5% → 95.5%</span></td>
             <td class="measured"><span class="on">hybrid rules + small LLM on 200 questions</span><span class="proof">hybrid 29.5% → 95.5% on 200 q · best single model 82% @ 1.74 s, 2 cores / 2 GiB</span></td>
             <td class="verdict mono">Round 2 · Tata Elxsi TELIPORT S4</td>
             <td class="ilinks"><ul class="inline mono"><li><a href="/work/vehiclegpt/">case study</a></li><li><span class="quiet">code private (competition)</span></li></ul></td>
           </tr>
           <tr>
-            <th scope="row" class="pname"><span class="no mono">07</span> Mouna</th>
+            <th scope="row" class="pname"><span class="no mono">08</span> Mouna</th>
             <td class="metric mono"><span class="v">23% → 7%</span></td>
             <td class="measured"><span class="on">false utterances</span><span class="proof">false utterances 23% → 7% · Kannada top-1 75.3%</span></td>
             <td class="verdict mono">grand finale · iQOO 2026</td>
             <td class="ilinks"><ul class="inline mono"><li><span class="quiet">code private</span></li></ul></td>
           </tr>
           <tr>
-            <th scope="row" class="pname"><span class="no mono">08</span> DT Guardian</th>
+            <th scope="row" class="pname"><span class="no mono">09</span> DT Guardian</th>
             <td class="metric mono"><span class="v">−53%</span></td>
             <td class="measured"><span class="on">energy not served in a 6 h outage, 121.2 → 56.7 kWh</span><span class="proof">energy not served, 6 h outage: 121.2 → 56.7 kWh (−53%)</span></td>
             <td class="verdict mono">phase 2 · Schneider Yuva Yodha</td>
@@ -307,49 +325,55 @@
         <h2 id="work-h" class="sec mono"><span class="num">02</span> Projects</h2>
         <ol class="projects">
           <li class="proj" id="proj-01">
-            <h3 class="proj-title"><span class="no mono">01</span> DriftSense</h3>
+            <h3 class="proj-title"><span class="no mono">01</span> Wellfield</h3>
+            <p class="what">A fixed-memory long-context engine for 3B models: a million tokens through Nanbeige4.3-3B on one free T4, with a KV cache that never grows.</p>
+            <dl class="spec mono"><div><dt>Role</dt><dd>co-developer (2-person team)</dd></div><div><dt>Award / tag</dt><dd>release v1 · open source</dd></div><div><dt>Proof</dt><dd>1M-token document read in 17.4 min on one Kaggle T4 · KV cache 400 MiB at 32K, 128K and 1M (full fp16 KV at 1M: ~176 GiB, computed) · 15/15 needles at 1M (Modal T4)</dd></div><div><dt>Status</dt><dd>public code ↗</dd></div></dl>
+            <ul class="inline mono links-row"><li><a href="/work/wellfield/">case study</a></li><li><a href="https://github.com/vhmaadhav/wellfield" target="_blank" rel="noopener noreferrer">public code ↗</a></li></ul>
+          </li>
+          <li class="proj" id="proj-02">
+            <h3 class="proj-title"><span class="no mono">02</span> DriftSense</h3>
             <p class="what">Finds where a wafer-inspection microscope actually is — under unknown 8–12× zoom and ±5° rotation — or says the pattern isn’t there.</p>
             <dl class="spec mono"><div><dt>Role</dt><dd>team lead</dd></div><div><dt>Award / tag</dt><dd>runner-up · SEMICON India 2026</dd></div><div><dt>Proof</dt><dd>match F1 0.91 on 2,250 pairs · CAD-to-SEM within 1 px on 600</dd></div><div><dt>Status</dt><dd>public code ↗</dd></div></dl>
             <ul class="inline mono links-row"><li><a href="/work/driftsense/">case study</a></li><li><a href="https://github.com/vhmaadhav/semicon-driftsense" target="_blank" rel="noopener noreferrer">public code ↗</a></li></ul>
           </li>
-          <li class="proj" id="proj-02">
-            <h3 class="proj-title"><span class="no mono">02</span> CoronarySafe</h3>
+          <li class="proj" id="proj-03">
+            <h3 class="proj-title"><span class="no mono">03</span> CoronarySafe</h3>
             <p class="what">Label-free quality control for AI coronary-artery reconstructions from CT angiography: ranks scans so a reviewer checking a fixed 20% catches the critical failures that Dice hides.</p>
             <dl class="spec mono"><div><dt>Award / tag</dt><dd>preprint · pre-registered</dd></div><div><dt>Proof</dt><dd>sealed test, unseen segmenter: 29 of 64 critical failures in 32 of 160 reviews (best rule: 25) · normalised recall 0.906 · pre-registered</dd></div><div><dt>Status</dt><dd>public code ↗</dd></div></dl>
             <ul class="inline mono links-row"><li><a href="https://doi.org/10.5281/zenodo.24269057" target="_blank" rel="noopener noreferrer" title="Simple topology does most of the work: a pre-registered evaluation of label-free triage for critical failures in coronary CTA segmentation">preprint</a></li><li><a href="https://github.com/vhmaadhav/coronarysafe" target="_blank" rel="noopener noreferrer">public code ↗</a></li></ul>
           </li>
-          <li class="proj" id="proj-03">
-            <h3 class="proj-title"><span class="no mono">03</span> AortaMix</h3>
+          <li class="proj" id="proj-04">
+            <h3 class="proj-title"><span class="no mono">04</span> AortaMix</h3>
             <p class="what">To our knowledge the first public simulation dataset of blood mixing in the aorta during peripheral VA-ECMO: adults at 50, 75 and 90% support, plus a child with a neck cannula. Research simulations of an idealized aorta, not for clinical use.</p>
             <dl class="spec mono"><div><dt>Award / tag</dt><dd>open dataset · CC BY 4.0</dd></div><div><dt>Proof</dt><dd>3D spectral-element CFD (nekRS on an AMD MI300X) + 6,011 lumped-model samples · interactive viewer · short runs: the mixing zone had not settled at high support</dd></div><div><dt>Status</dt><dd>dataset ↗</dd></div></dl>
             <ul class="inline mono links-row"><li><a href="https://huggingface.co/spaces/vhmaadhav/aortamix-viewer" target="_blank" rel="noopener noreferrer">viewer ↗</a></li><li><a href="https://huggingface.co/datasets/vhmaadhav/aortamix-vaecmo-simdata/resolve/main/report/AortaMix_technical_report_v1.pdf" target="_blank" rel="noopener noreferrer">2-page report ↗</a></li><li><a href="https://huggingface.co/datasets/vhmaadhav/aortamix-vaecmo-simdata" target="_blank" rel="noopener noreferrer">dataset ↗</a></li></ul>
           </li>
-          <li class="proj" id="proj-04">
-            <h3 class="proj-title"><span class="no mono">04</span> redline</h3>
+          <li class="proj" id="proj-05">
+            <h3 class="proj-title"><span class="no mono">05</span> redline</h3>
             <p class="what">A batch-1 inference engine for one model on one GPU: Qwen3.8-27B on an AMD MI300X, Rust host and hand-written HIP kernels, no PyTorch at runtime.</p>
             <dl class="spec mono"><div><dt>Role</dt><dd>co-developer (2-person team)</dd></div><div><dt>Award / tag</dt><dd>release 1 · AMD MI300X</dd></div><div><dt>Proof</dt><dd>1k-token prompts: 5.56 ms/token vs vLLM 6.98 and SGLang 6.67 · exact mode: speculation gives the same tokens as plain decoding · matches the Hugging Face reference on 11 of 16 cases, tying the best SGLang mode</dd></div><div><dt>Status</dt><dd>public code ↗</dd></div></dl>
             <ul class="inline mono links-row"><li><a href="https://github.com/vhmaadhav/redline" target="_blank" rel="noopener noreferrer">public code ↗</a></li></ul>
           </li>
-          <li class="proj" id="proj-05">
-            <h3 class="proj-title"><span class="no mono">05</span> Rakshak-Edge</h3>
+          <li class="proj" id="proj-06">
+            <h3 class="proj-title"><span class="no mono">06</span> Rakshak-Edge</h3>
             <p class="what">Catches scam SMS and links on an Arm device, offline — and refuses explanations it can’t back up: a verifier drops any sentence citing evidence the detector did not find.</p>
             <dl class="spec mono"><div><dt>Role</dt><dd>team lead</dd></div><div><dt>Award / tag</dt><dd>shortlisted · Arm × Bharat AI-SoC 2026–27</dd></div><div><dt>Proof</dt><dd>verdict in 5.5 ms p50 on a Raspberry Pi 5 · SMS F1 0.98 on a 22,145-row campaign-disjoint test · 0.23% attack success across 9 perturbation families · Llama 3.2 1B (INT4) explainer via ExecuTorch · 2,000+ tests</dd></div><div><dt>Status</dt><dd>public code ↗</dd></div></dl>
             <ul class="inline mono links-row"><li><a href="https://github.com/vhmaadhav/rakshak-edge" target="_blank" rel="noopener noreferrer">public code ↗</a></li></ul>
           </li>
-          <li class="proj" id="proj-06">
-            <h3 class="proj-title"><span class="no mono">06</span> VehicleGPT</h3>
+          <li class="proj" id="proj-07">
+            <h3 class="proj-title"><span class="no mono">07</span> VehicleGPT</h3>
             <p class="what">Ask a car about its own data: a small LLM answering from CAN logs, fully offline.</p>
             <dl class="spec mono"><div><dt>Role</dt><dd>team lead · benchmark harness</dd></div><div><dt>Award / tag</dt><dd>Round 2 · Tata Elxsi TELIPORT S4</dd></div><div><dt>Proof</dt><dd>hybrid 29.5% → 95.5% on 200 q · best single model 82% @ 1.74 s, 2 cores / 2 GiB</dd></div><div><dt>Status</dt><dd>code private (competition)</dd></div></dl>
             <ul class="inline mono links-row"><li><a href="/work/vehiclegpt/">case study</a></li><li><span class="quiet">code private (competition)</span></li></ul>
           </li>
-          <li class="proj" id="proj-07">
-            <h3 class="proj-title"><span class="no mono">07</span> Mouna</h3>
+          <li class="proj" id="proj-08">
+            <h3 class="proj-title"><span class="no mono">08</span> Mouna</h3>
             <p class="what">Speak by mouthing words — silent lip-reading turned into voice on a phone NPU, no internet.</p>
             <dl class="spec mono"><div><dt>Award / tag</dt><dd>grand finale · iQOO 2026</dd></div><div><dt>Proof</dt><dd>false utterances 23% → 7% · Kannada top-1 75.3%</dd></div><div><dt>Status</dt><dd>code private</dd></div></dl>
             <ul class="inline mono links-row"><li><span class="quiet">code private</span></li></ul>
           </li>
-          <li class="proj" id="proj-08">
-            <h3 class="proj-title"><span class="no mono">08</span> DT Guardian</h3>
+          <li class="proj" id="proj-09">
+            <h3 class="proj-title"><span class="no mono">09</span> DT Guardian</h3>
             <p class="what">Simulated edge controller for a 200 kVA transformer: MILP scheduling of battery, EV charging and pump loads.</p>
             <dl class="spec mono"><div><dt>Role</dt><dd>co-developer (2-person team)</dd></div><div><dt>Award / tag</dt><dd>phase 2 · Schneider Yuva Yodha</dd></div><div><dt>Proof</dt><dd>energy not served, 6 h outage: 121.2 → 56.7 kWh (−53%)</dd></div><div><dt>Status</dt><dd>code private (competition)</dd></div></dl>
             <ul class="inline mono links-row"><li><a href="/work/dt-guardian/">case study</a></li><li><span class="quiet">code private (competition)</span></li></ul>

@@ -17,6 +17,16 @@ I build ML systems — small LLMs, vision models, RAG — and get them running o
 
 ## Projects
 
+### Wellfield
+
+- What: A fixed-memory long-context engine for 3B models: a million tokens through Nanbeige4.3-3B on one free T4, with a KV cache that never grows.
+- Role: co-developer (2-person team)
+- Result: 1M-token document read in 17.4 min on one Kaggle T4 · KV cache 400 MiB at 32K, 128K and 1M (full fp16 KV at 1M: ~176 GiB, computed) · 15/15 needles at 1M (Modal T4)
+- Tag: release v1 · open source
+- Code: public code
+- Case study: https://vhmaadhav.com/work/wellfield/
+- Public repository: https://github.com/vhmaadhav/wellfield
+
 ### DriftSense
 
 - What: Finds where a wafer-inspection microscope actually is — under unknown 8–12× zoom and ±5° rotation — or says the pattern isn’t there.
@@ -231,6 +241,8 @@ I build ML systems — small LLMs, vision models, RAG — and get them running o
 - Preprint, Zenodo: CoronarySafe (Nov 2026): https://doi.org/10.5281/zenodo.24269057
 - Arm × Bharat AI-SoC Challenge 2026–27 (Oct 2026): https://github.com/vhmaadhav/rakshak-edge
 - SEMICON India Hackathon 2026, Applied Materials track (Sep 2026): https://www.linkedin.com/posts/i4c-inter-institutional-inclusive-innovations-center_semicon-india-hackathon-winner-activity-7508135340235460610-f7fZ
+- Wellfield case study: https://vhmaadhav.com/work/wellfield/
+- Wellfield public code: https://github.com/vhmaadhav/wellfield
 - DriftSense case study: https://vhmaadhav.com/work/driftsense/
 - DriftSense public code: https://github.com/vhmaadhav/semicon-driftsense
 - CoronarySafe preprint (DOI 10.5281/zenodo.24269057): https://doi.org/10.5281/zenodo.24269057
