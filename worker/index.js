@@ -64,6 +64,11 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    // Short link for the Wellfield case study.
+    if (url.pathname === '/wellfield' || url.pathname === '/wellfield/') {
+      return Response.redirect(`${url.origin}/work/wellfield/`, 301);
+    }
+
     if (url.pathname === LEETCODE_PATH) {
       return secure(await leetcode(request, env, ctx));
     }

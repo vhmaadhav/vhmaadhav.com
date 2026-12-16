@@ -1,0 +1,261 @@
+{
+  "order": 0,
+  "slug": "wellfield",
+  "title": "Wellfield",
+  "description": "Wellfield: a million tokens through a 3B model on one free T4, with a KV cache that stays 400 MiB from 32K to 1M tokens. Independent implementation of Semantic Gravity Fields (arXiv 2612.17084).",
+  "lede": "A million tokens through a 3B model on one free T4, with a KV cache that never grows. Wellfield keeps the attention cache at 400 MiB whether the document is 32K tokens or 1M, reads a 1M-token document in 17 minutes, and answers at 12.5 tokens a second.",
+  "tags": [
+    {
+      "text": "release v1 · open source",
+      "accent": true
+    },
+    "long context",
+    "LLM inference",
+    "CUDA",
+    "free T4"
+  ],
+  "facts": [
+    [
+      "my role",
+      "co-developer (2-person team, with Sachin)"
+    ],
+    [
+      "stack",
+      "Python · PyTorch · CUDA (NVRTC) · Kaggle and Modal T4s"
+    ],
+    [
+      "when",
+      "dec 2026"
+    ]
+  ],
+  "sections": [
+    {
+      "id": "problem",
+      "command": "cat problem.md",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A language model remembers a document through its KV cache: two vectors for every token, in every layer. For Nanbeige4.3-3B that is 176 KiB per token. At 32K tokens the cache already takes 5.5 GiB; at 1M tokens it would take about 176 GiB, eleven times what a T4 holds. Long documents usually mean a large GPU, or chopping the text into pieces and hoping the right piece is retrieved."
+        },
+        {
+          "type": "p",
+          "text": "Semantic Gravity Fields (Curtis Siemens, arXiv 2612.17084) proposes a cache of fixed size for an unmodified model: keep the newest tokens exact, merge older ones into weighted centroids, and re-read exact sentences when a question needs them. The paper released no code and left the merge cost, write gates, recall scoring and configuration open. Wellfield is our implementation of it, built and measured on free T4 GPUs."
+        }
+      ]
+    },
+    {
+      "id": "pipeline",
+      "command": "tree pipeline/",
+      "blocks": [
+        {
+          "type": "diagram",
+          "art": [
+            "  document ─┬─▶ prefill, 512 tokens a step ─▶ fixed-size cache",
+            "            │                 ┌────────┬─────────────┬────────┬──────────┐",
+            "            │                 │ «anchor» │ «1,024 wells» │ recall │ «last 512» │",
+            "            │                 └────────┴─────────────┴───▲────┴──────────┘",
+            "            └─▶ sentences + BM25 index (CPU)             │",
+            "                     │                                   │",
+            "  question ──────────┴─▶ re-read the best sentences ─────┘",
+            "",
+            "  then: read the question over the whole cache ─▶ decode ─▶ answer"
+          ],
+          "caption": "The document streams through the model 512 tokens at a time. The cache keeps the first tokens and the last 512 exactly and merges everything in between into 1,024 mass-weighted centroids (gist wells). The text is also kept as sentences; for each question the best-matching ones are re-read and held exactly in the recalled pool."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Merge: when a head holds more than 1,024 wells, each well finds its cheapest partner (Ward cost on pre-RoPE keys) and pairs fold into mass-weighted centroids in one round, chains resolved by pointer jumping, on a fused CUDA kernel.",
+            "Positions: keys are stored before RoPE and old text is packed into a fixed 4,096-position frame, so the model never sees a position it was not trained on. Heavier wells get a log-mass attention bias.",
+            "Recall: BM25 with multi-hop expansion picks sentences within a 512-token budget; they are re-prefilled on the same weights and only their own keys and values are kept.",
+            "Exactness: with compression off, our forward pass equals the Hugging Face reference bit-for-bit in fp32 and agrees on 99.6% of top-1 tokens in fp16."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "command": "cat speed.tsv",
+      "blocks": [
+        {
+          "type": "diagram",
+          "art": [
+            "  minutes to read a 1M-token document, one Kaggle T4, fp16",
+            "",
+            "  first build     ████████████████████████████████████████████ 44",
+            "  now, one T4     «█████████████████▍» 17.4",
+            "  now, two T4s    «████████████▎» 12.3   (1 run)"
+          ],
+          "caption": "Reading speed. The first 1M-token build needed 44 minutes; packed projections, grouped attention, a one-round merge and NVRTC kernels bring it to 17.4 minutes on one T4 (median of 4 documents), and 12.3 minutes split across both of Kaggle's T4s (one run)."
+        },
+        {
+          "type": "diagram",
+          "art": [
+            "  answer tokens per second with a 1M-token context, Kaggle T4",
+            "",
+            "  first build, fp16    ██████████████▏ 7.1",
+            "  now, fp16            «█████████████████████████» 12.5",
+            "  now, 4-bit weights   «██████████████████████████████████████████▏» 21.1   (2 runs)"
+          ],
+          "caption": "Answer speed with the full 1M-token cache. Every new token attends to the same fixed-size cache, so decode does not slow down as the document grows. 4-bit weights (W4A16) give 21.1 tokens a second over 2 runs, both answered correctly."
+        },
+        {
+          "type": "table",
+          "head": [
+            "measurement",
+            "wellfield",
+            "n"
+          ],
+          "rows": [
+            [
+              "1M-token prefill, one T4",
+              "17.4 min · 1,006 tok/s",
+              "4 docs"
+            ],
+            [
+              "1M-token prefill, two T4s",
+              "12.3 min · 1,440 tok/s",
+              "1 run"
+            ],
+            [
+              "32K-token prefill",
+              "855 tok/s (first build: 103)",
+              "65 docs"
+            ],
+            [
+              "decode at 1M, fp16",
+              "12.5 tok/s (first build: 7.1)",
+              "4 docs"
+            ],
+            [
+              "decode at 1M, W4A16",
+              "21.1 tok/s",
+              "2 docs"
+            ],
+            [
+              "peak GPU memory at 1M",
+              "10.3 GiB of 16 GB",
+              "4 docs"
+            ],
+            [
+              "retrieval path at 1M (Modal T4)",
+              "11 to 14 s per question",
+              "24 docs"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Kaggle T4 (free tier) unless marked Modal; Kaggle and Modal numbers are never combined. Medians per document. The retrieval path reads only about 1.7K selected tokens, so it is fast but can miss evidence; it is labelled retrieval everywhere."
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "command": "cat results.tsv",
+      "blocks": [
+        {
+          "type": "diagram",
+          "art": [
+            "                   0          50            100          150 GiB",
+            "                   ├────────────┼─────────────┼────────────┼───────",
+            "  32K    wellfield «▏» 400 MiB",
+            "         full KV   █▍ 5.5 GiB",
+            "  128K   wellfield «▏» 400 MiB",
+            "         full KV   █████▊ 22 GiB (computed)",
+            "  1M     wellfield «▏» 400 MiB",
+            "         full KV   ██████████████████████████████████████████████▉ 176 GiB (computed)",
+            "",
+            "  T4 memory: 16 GB. «wellfield: 400 MiB at every length.»"
+          ],
+          "caption": "KV cache memory by context length, one Kaggle T4. The full-KV cache is measured at 32K and computed from the model shape at 128K and 1M; it was not run there because it does not fit."
+        },
+        {
+          "type": "table",
+          "head": [
+            "RULER, held-out seed",
+            "wellfield",
+            "full KV",
+            "BM25 retrieval",
+            "n per task"
+          ],
+          "rows": [
+            [
+              "32K, 13 tasks (Kaggle)",
+              "88.03",
+              "not run",
+              "81.13",
+              "5"
+            ],
+            [
+              "32K, 13 tasks (Modal)",
+              "90.00",
+              "89.04",
+              "not run",
+              "2"
+            ],
+            [
+              "128K, 6 tasks (Kaggle)",
+              "74.44",
+              "does not fit",
+              "64.22",
+              "5"
+            ],
+            [
+              "1M, 8 needle tasks (Modal)",
+              "15/15 docs",
+              "does not fit",
+              "not run",
+              "1 to 2"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "At 32K, wellfield and full KV are a tie on the same 26 documents. At 128K wellfield leads on variable tracking (100 vs 52) and word frequency (86.7 vs 53.3); retrieval leads on narrative QA (80 vs 60); both score 0 on common-word counting."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "command": "cat limits.md",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Not the tool for counting or broad aggregation over a whole document; question answering over narrative text still wants retrieval.",
+            "Older text is merged, so the cache is lossy. Recall re-reads exact sentences to compensate, but at 1M tokens variable tracking scored 20 and word frequency 0 (one document each).",
+            "Small samples: n runs from 1 to 65 and is stated for every number. 3B models and T4 GPUs only.",
+            "No speed comparison with llama.cpp, vLLM or other cache-compression methods; the full-KV reference is a slow baseline, not an optimised engine.",
+            "Independent implementation, not the official one. The paper says the method is patent pending; the Apache-2.0 licence covers this code only."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "credits",
+      "command": "cat CREDITS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Method: Curtis Siemens, \"Fixed Memory, Long Context: Semantic Gravity Fields for Unmodified Language Models\" (arXiv 2612.17084). Built with Sachin. Model: Nanbeige4.3-3B. RULER task generator ported from NVIDIA/RULER. Every number on this page traces to a raw result file in the repository through its claims ledger, and one script recomputes them."
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "read the code ↗",
+      "url": "https://github.com/vhmaadhav/wellfield",
+      "primary": true
+    },
+    {
+      "label": "release v1 ↗",
+      "url": "https://github.com/vhmaadhav/wellfield/releases/tag/v1.0.0"
+    },
+    {
+      "label": "the paper ↗",
+      "url": "https://arxiv.org/abs/2612.17084"
+    }
+  ]
+}

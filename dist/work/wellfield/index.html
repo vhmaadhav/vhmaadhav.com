@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wellfield — case study · Maadhav V H</title>
+  <meta name="description" content="Wellfield: a million tokens through a 3B model on one free T4, with a KV cache that stays 400 MiB from 32K to 1M tokens. Independent implementation of Semantic Gravity Fields (arXiv 2612.17084).">
+  <meta name="author" content="Maadhav V H">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://vhmaadhav.com/work/wellfield/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Maadhav V H">
+  <meta property="og:title" content="Wellfield — case study · Maadhav V H">
+  <meta property="og:description" content="Wellfield: a million tokens through a 3B model on one free T4, with a KV cache that stays 400 MiB from 32K to 1M tokens. Independent implementation of Semantic Gravity Fields (arXiv 2612.17084).">
+  <meta property="og:url" content="https://vhmaadhav.com/work/wellfield/">
+  <meta property="og:image" content="https://vhmaadhav.com/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wellfield, case study by Maadhav V H">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wellfield — case study · Maadhav V H">
+  <meta name="twitter:description" content="Wellfield: a million tokens through a 3B model on one free T4, with a KV cache that stays 400 MiB from 32K to 1M tokens. Independent implementation of Semantic Gravity Fields (arXiv 2612.17084).">
+  <meta name="twitter:image" content="https://vhmaadhav.com/og.jpg">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CreativeWork",
+      "@id": "https://vhmaadhav.com/work/wellfield/#work",
+      "url": "https://vhmaadhav.com/work/wellfield/",
+      "name": "Wellfield",
+      "description": "Wellfield: a million tokens through a 3B model on one free T4, with a KV cache that stays 400 MiB from 32K to 1M tokens. Independent implementation of Semantic Gravity Fields (arXiv 2612.17084).",
+      "inLanguage": "en",
+      "keywords": [
+        "release v1 · open source",
+        "long context",
+        "LLM inference",
+        "CUDA",
+        "free T4"
+      ],
+      "author": {
+        "@id": "https://vhmaadhav.com/#person"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://vhmaadhav.com/work/wellfield/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Maadhav V H",
+          "item": "https://vhmaadhav.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Work",
+          "item": "https://vhmaadhav.com/#work"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Wellfield",
+          "item": "https://vhmaadhav.com/work/wellfield/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <main id="top" class="wrap wp">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <span><a href="/">Maadhav V H</a> &nbsp;/&nbsp; <a href="/#work">Work</a> &nbsp;/&nbsp; <span class="here">Wellfield</span></span>
+      <a href="/#work">← All work</a>
+    </nav>
+    <header class="wp-head">
+      <ul class="wp-tags"><li class="pill hl">release v1 · open source</li><li class="pill">long context</li><li class="pill">LLM inference</li><li class="pill">CUDA</li><li class="pill">free T4</li></ul>
+      <h1>Wellfield</h1>
+      <p class="wp-lede">A million tokens through a 3B model on one free T4, with a KV cache that never grows. Wellfield keeps the attention cache at 400 MiB whether the document is 32K tokens or 1M, reads a 1M-token document in 17 minutes, and answers at 12.5 tokens a second.</p>
+      <p class="wp-key"><span class="v">400 MiB</span><span class="l">KV cache at 1M tokens on one T4</span></p>
+      <dl class="wp-facts"><div><dt>my role</dt><dd>co-developer (2-person team, with Sachin)</dd></div><div><dt>stack</dt><dd>Python · PyTorch · CUDA (NVRTC) · Kaggle and Modal T4s</dd></div><div><dt>when</dt><dd>dec 2026</dd></div></dl>
+    </header>
+    <div class="wp-body">
+      <section class="wp-section" aria-labelledby="wp-problem">
+        <h2 id="wp-problem"><span class="num mono" aria-hidden="true">01</span> The problem</h2>
+        <p class="wp-p">A language model remembers a document through its KV cache: two vectors for every token, in every layer. For Nanbeige4.3-3B that is 176 KiB per token. At 32K tokens the cache already takes 5.5 GiB; at 1M tokens it would take about 176 GiB, eleven times what a T4 holds. Long documents usually mean a large GPU, or chopping the text into pieces and hoping the right piece is retrieved.</p>
+        <p class="wp-p">Semantic Gravity Fields (Curtis Siemens, arXiv 2612.17084) proposes a cache of fixed size for an unmodified model: keep the newest tokens exact, merge older ones into weighted centroids, and re-read exact sentences when a question needs them. The paper released no code and left the merge cost, write gates, recall scoring and configuration open. Wellfield is our implementation of it, built and measured on free T4 GPUs.</p>
+      </section>
+      <section class="wp-section" aria-labelledby="wp-pipeline">
+        <h2 id="wp-pipeline"><span class="num mono" aria-hidden="true">02</span> How it works</h2>
+        <figure class="wp-figure"><pre class="wp-diagram" aria-hidden="true">  document ─┬─▶ prefill, 512 tokens a step ─▶ fixed-size cache
+            │                 ┌────────┬─────────────┬────────┬──────────┐
+            │                 │ <span class="wp-hit">anchor</span> │ <span class="wp-hit">1,024 wells</span> │ recall │ <span class="wp-hit">last 512</span> │
+            │                 └────────┴─────────────┴───▲────┴──────────┘
+            └─▶ sentences + BM25 index (CPU)             │
+                     │                                   │
+  question ──────────┴─▶ re-read the best sentences ─────┘
+
+  then: read the question over the whole cache ─▶ decode ─▶ answer</pre><figcaption><span class="fig-no mono">Fig. 1</span> The document streams through the model 512 tokens at a time. The cache keeps the first tokens and the last 512 exactly and merges everything in between into 1,024 mass-weighted centroids (gist wells). The text is also kept as sentences; for each question the best-matching ones are re-read and held exactly in the recalled pool.</figcaption></figure>
+        <ul class="wp-list"><li>Merge: when a head holds more than 1,024 wells, each well finds its cheapest partner (Ward cost on pre-RoPE keys) and pairs fold into mass-weighted centroids in one round, chains resolved by pointer jumping, on a fused CUDA kernel.</li><li>Positions: keys are stored before RoPE and old text is packed into a fixed 4,096-position frame, so the model never sees a position it was not trained on. Heavier wells get a log-mass attention bias.</li><li>Recall: BM25 with multi-hop expansion picks sentences within a 512-token budget; they are re-prefilled on the same weights and only their own keys and values are kept.</li><li>Exactness: with compression off, our forward pass equals the Hugging Face reference bit-for-bit in fp32 and agrees on 99.6% of top-1 tokens in fp16.</li></ul>
+      </section>
+      <section class="wp-section" aria-labelledby="wp-speed">
+        <h2 id="wp-speed"><span class="num mono" aria-hidden="true">03</span> Speed</h2>
+        <figure class="wp-figure"><pre class="wp-diagram" aria-hidden="true">  minutes to read a 1M-token document, one Kaggle T4, fp16
+
+  first build     ████████████████████████████████████████████ 44
+  now, one T4     <span class="wp-hit">█████████████████▍</span> 17.4
+  now, two T4s    <span class="wp-hit">████████████▎</span> 12.3   (1 run)</pre><figcaption><span class="fig-no mono">Fig. 2</span> Reading speed. The first 1M-token build needed 44 minutes; packed projections, grouped attention, a one-round merge and NVRTC kernels bring it to 17.4 minutes on one T4 (median of 4 documents), and 12.3 minutes split across both of Kaggle&#39;s T4s (one run).</figcaption></figure>
+        <figure class="wp-figure"><pre class="wp-diagram" aria-hidden="true">  answer tokens per second with a 1M-token context, Kaggle T4
+
+  first build, fp16    ██████████████▏ 7.1
+  now, fp16            <span class="wp-hit">█████████████████████████</span> 12.5
+  now, 4-bit weights   <span class="wp-hit">██████████████████████████████████████████▏</span> 21.1   (2 runs)</pre><figcaption><span class="fig-no mono">Fig. 3</span> Answer speed with the full 1M-token cache. Every new token attends to the same fixed-size cache, so decode does not slow down as the document grows. 4-bit weights (W4A16) give 21.1 tokens a second over 2 runs, both answered correctly.</figcaption></figure>
+        <div class="wp-table-wrap"><table class="wp-table"><thead><tr><th scope="col">measurement</th><th scope="col">wellfield</th><th scope="col">n</th></tr></thead><tbody><tr><th scope="row">1M-token prefill, one T4</th><td class="wp-val">17.4 min · 1,006 tok/s</td><td>4 docs</td></tr><tr><th scope="row">1M-token prefill, two T4s</th><td class="wp-val">12.3 min · 1,440 tok/s</td><td>1 run</td></tr><tr><th scope="row">32K-token prefill</th><td class="wp-val">855 tok/s (first build: 103)</td><td>65 docs</td></tr><tr><th scope="row">decode at 1M, fp16</th><td class="wp-val">12.5 tok/s (first build: 7.1)</td><td>4 docs</td></tr><tr><th scope="row">decode at 1M, W4A16</th><td class="wp-val">21.1 tok/s</td><td>2 docs</td></tr><tr><th scope="row">peak GPU memory at 1M</th><td class="wp-val">10.3 GiB of 16 GB</td><td>4 docs</td></tr><tr><th scope="row">retrieval path at 1M (Modal T4)</th><td class="wp-val">11 to 14 s per question</td><td>24 docs</td></tr></tbody></table></div>
+        <p class="wp-note">Kaggle T4 (free tier) unless marked Modal; Kaggle and Modal numbers are never combined. Medians per document. The retrieval path reads only about 1.7K selected tokens, so it is fast but can miss evidence; it is labelled retrieval everywhere.</p>
+      </section>
+      <section class="wp-section" aria-labelledby="wp-results">
+        <h2 id="wp-results"><span class="num mono" aria-hidden="true">04</span> Results</h2>
+        <figure class="wp-figure"><pre class="wp-diagram" aria-hidden="true">                   0          50            100          150 GiB
+                   ├────────────┼─────────────┼────────────┼───────
+  32K    wellfield <span class="wp-hit">▏</span> 400 MiB
+         full KV   █▍ 5.5 GiB
+  128K   wellfield <span class="wp-hit">▏</span> 400 MiB
+         full KV   █████▊ 22 GiB (computed)
+  1M     wellfield <span class="wp-hit">▏</span> 400 MiB
+         full KV   ██████████████████████████████████████████████▉ 176 GiB (computed)
+
+  T4 memory: 16 GB. <span class="wp-hit">wellfield: 400 MiB at every length.</span></pre><figcaption><span class="fig-no mono">Fig. 4</span> KV cache memory by context length, one Kaggle T4. The full-KV cache is measured at 32K and computed from the model shape at 128K and 1M; it was not run there because it does not fit.</figcaption></figure>
+        <div class="wp-table-wrap"><table class="wp-table"><thead><tr><th scope="col">RULER, held-out seed</th><th scope="col">wellfield</th><th scope="col">full KV</th><th scope="col">BM25 retrieval</th><th scope="col">n per task</th></tr></thead><tbody><tr><th scope="row">32K, 13 tasks (Kaggle)</th><td class="wp-val">88.03</td><td>not run</td><td>81.13</td><td>5</td></tr><tr><th scope="row">32K, 13 tasks (Modal)</th><td class="wp-val">90.00</td><td>89.04</td><td>not run</td><td>2</td></tr><tr><th scope="row">128K, 6 tasks (Kaggle)</th><td class="wp-val">74.44</td><td>does not fit</td><td>64.22</td><td>5</td></tr><tr><th scope="row">1M, 8 needle tasks (Modal)</th><td class="wp-val">15/15 docs</td><td>does not fit</td><td>not run</td><td>1 to 2</td></tr></tbody></table></div>
+        <p class="wp-note">At 32K, wellfield and full KV are a tie on the same 26 documents. At 128K wellfield leads on variable tracking (100 vs 52) and word frequency (86.7 vs 53.3); retrieval leads on narrative QA (80 vs 60); both score 0 on common-word counting.</p>
+      </section>
+      <section class="wp-section" aria-labelledby="wp-limits">
+        <h2 id="wp-limits"><span class="num mono" aria-hidden="true">05</span> The limits</h2>
+        <ul class="wp-list"><li>Not the tool for counting or broad aggregation over a whole document; question answering over narrative text still wants retrieval.</li><li>Older text is merged, so the cache is lossy. Recall re-reads exact sentences to compensate, but at 1M tokens variable tracking scored 20 and word frequency 0 (one document each).</li><li>Small samples: n runs from 1 to 65 and is stated for every number. 3B models and T4 GPUs only.</li><li>No speed comparison with llama.cpp, vLLM or other cache-compression methods; the full-KV reference is a slow baseline, not an optimised engine.</li><li>Independent implementation, not the official one. The paper says the method is patent pending; the Apache-2.0 licence covers this code only.</li></ul>
+      </section>
+      <section class="wp-section" aria-labelledby="wp-credits">
+        <h2 id="wp-credits"><span class="num mono" aria-hidden="true">06</span> Credits</h2>
+        <p class="wp-p">Method: Curtis Siemens, &quot;Fixed Memory, Long Context: Semantic Gravity Fields for Unmodified Language Models&quot; (arXiv 2612.17084). Built with Sachin. Model: Nanbeige4.3-3B. RULER task generator ported from NVIDIA/RULER. Every number on this page traces to a raw result file in the repository through its claims ledger, and one script recomputes them.</p>
+      </section>
+      <section class="wp-evidence" aria-label="Evidence">
+      <div class="wp-links"><a class="btn btn-primary" href="https://github.com/vhmaadhav/wellfield" target="_blank" rel="noopener">read the code ↗</a><a class="btn" href="https://github.com/vhmaadhav/wellfield/releases/tag/v1.0.0" target="_blank" rel="noopener">release v1 ↗</a><a class="btn" href="https://arxiv.org/abs/2612.17084" target="_blank" rel="noopener">the paper ↗</a></div>
+      
+    </section>
+    </div>
+    <nav class="wp-nav" aria-label="More work">
+      <a href="/">← Home</a>
+      <span class="wp-pn"><a href="/work/driftsense/" rel="next">DriftSense →</a></span>
+    </nav>
+  </main>
+</body>
+</html>

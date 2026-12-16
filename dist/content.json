@@ -138,6 +138,18 @@
   ],
   "projects": [
     {
+      "title": "Wellfield",
+      "paint": "ink",
+      "what": "A fixed-memory long-context engine for 3B models: a million tokens through Nanbeige4.3-3B on one free T4, with a KV cache that never grows.",
+      "proof": "1M-token document read in 17.4 min on one Kaggle T4 · KV cache 400 MiB at 32K, 128K and 1M (full fp16 KV at 1M: ~176 GiB, computed) · 15/15 needles at 1M (Modal T4)",
+      "tag": "release v1 · open source",
+      "role": "co-developer (2-person team)",
+      "code": "public code ↗",
+      "caseStudy": "/work/wellfield/",
+      "url": "https://github.com/vhmaadhav/wellfield",
+      "key": { "value": "400 MiB", "label": "KV cache at 1M tokens on one T4" }
+    },
+    {
       "title": "DriftSense",
       "paint": "umber",
       "what": "Finds where a wafer-inspection microscope actually is — under unknown 8–12× zoom and ±5° rotation — or says the pattern isn’t there.",
